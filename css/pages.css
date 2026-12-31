@@ -1,0 +1,788 @@
+/* ==========================================================================
+   Gradova International — Page-Specific Layouts
+   Homepage Hero (from Main (1).html), Anchors Strip, Destination Cards,
+   Timeline, Anti-Scam 3-Bucket, Calculator, Country Pages, Contact & Legal
+   ========================================================================== */
+
+/* ---------- 1. Homepage Hero (Preserved Main (1).html Architecture) ---------- */
+.gdv-hero {
+  position: relative;
+  background-color: var(--color-navy);
+  color: var(--color-on-dark);
+  overflow: clip;
+  border-bottom: 1px solid var(--color-on-dark-line);
+}
+
+.gdv-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(135deg, rgba(6, 40, 73, 0.96) 0%, rgba(4, 29, 54, 0.98) 100%);
+  pointer-events: none;
+}
+
+.gdv-hero__inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(2rem, 4vw, 3.25rem);
+  padding-bottom: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 960px) {
+  .gdv-hero__inner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    min-height: 600px;
+  }
+}
+
+.gdv-hero__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 620px;
+}
+
+.gdv-hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+}
+
+.gdv-hero__eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 1.5px;
+  background-color: var(--color-gold);
+  flex-shrink: 0;
+}
+
+.gdv-hero__title {
+  color: var(--color-surface);
+  font-size: clamp(2.35rem, 4.5vw, 3.85rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.gdv-hero__title span {
+  color: var(--color-gold-light);
+}
+
+.gdv-hero__lead {
+  font-size: clamp(1.05rem, 1.3vw, 1.1875rem);
+  line-height: 1.65;
+  color: var(--color-on-dark-muted);
+  max-width: 52ch;
+  margin: 0;
+}
+
+.gdv-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.gdv-hero__globe {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gdv-hero__globe-frame {
+  width: 100%;
+  max-width: 540px;
+}
+
+.gdv-hero__globe-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Hero 4-Step Strip (Preserved from Main (1).html) */
+.gdv-hero__steps {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  padding-bottom: clamp(1.75rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 600px) {
+  .gdv-hero__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .gdv-hero__steps {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 28px;
+  }
+}
+
+.gdv-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  transition: border-color var(--dur-base) ease, transform var(--dur-base) ease;
+}
+
+.gdv-step:hover {
+  border-color: var(--color-gold-light);
+  transform: translateY(-2px);
+}
+
+.gdv-step__num {
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--color-gold-light);
+  padding-top: 3px;
+}
+
+.gdv-step__title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-surface);
+}
+
+.gdv-step__desc {
+  font-size: 0.875rem;
+  color: var(--color-on-dark-muted);
+  margin-top: 2px;
+}
+
+/* ---------- 2. Official 2027 Financial Anchors Strip ---------- */
+.anchors-strip {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-mist);
+}
+
+.anchors-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .anchors-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .anchors-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.anchor-item {
+  padding: 24px 22px;
+  border-bottom: 1px solid var(--color-mist);
+}
+
+@media (min-width: 640px) {
+  .anchor-item:nth-child(odd) {
+    border-right: 1px solid var(--color-mist);
+  }
+}
+
+@media (min-width: 1024px) {
+  .anchor-item {
+    border-bottom: 0;
+    border-right: 1px solid var(--color-mist);
+  }
+  .anchor-item:last-child {
+    border-right: 0;
+  }
+}
+
+.anchor-item__value {
+  font-family: var(--font-heading);
+  font-size: clamp(1.45rem, 2vw, 1.8rem);
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.anchor-item__label {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  margin-top: 6px;
+  line-height: 1.45;
+}
+
+.anchor-item__tag {
+  display: inline-block;
+  margin-top: 8px;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+}
+
+/* ---------- 3. Destination Cards ---------- */
+.dest-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: var(--space-4);
+}
+
+.dest-card__title {
+  margin-bottom: var(--space-2);
+}
+
+.dest-card__subtitle {
+  font-size: 0.95rem;
+  color: var(--color-muted);
+  margin-bottom: var(--space-5);
+}
+
+.dest-stats {
+  border-top: 1px solid var(--color-mist);
+  border-bottom: 1px solid var(--color-mist);
+  margin-bottom: var(--space-5);
+}
+
+.dest-stats__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-mist);
+  font-size: 0.9rem;
+}
+
+.dest-stats__row:last-child {
+  border-bottom: 0;
+}
+
+.dest-stats__key {
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+.dest-stats__val {
+  font-family: var(--font-heading);
+  color: var(--color-navy);
+  font-weight: 700;
+  text-align: right;
+}
+
+.check-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9375rem;
+  color: var(--color-charcoal);
+}
+
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.check-list svg {
+  width: 18px;
+  height: 18px;
+  color: var(--color-emerald);
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+/* ---------- 4. Timeline (7-Step Student Journey) ---------- */
+.timeline-track {
+  position: relative;
+}
+
+.timeline-line {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .timeline-line {
+    display: block;
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    right: 28px;
+    height: 3px;
+    background-color: var(--color-mist-dark);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .timeline-line__fill {
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-steel);
+  }
+}
+
+.timeline-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 640px) {
+  .timeline-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .timeline-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+.timeline-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 16px;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-md);
+}
+
+@media (min-width: 1024px) {
+  .timeline-step {
+    background-color: transparent;
+    border: 0;
+    padding: 0 4px;
+  }
+}
+
+.timeline-step__node {
+  position: relative;
+  z-index: 2;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background-color: var(--color-navy);
+  color: var(--color-gold-light);
+  border: 3px solid var(--color-bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+  box-shadow: var(--shadow-xs);
+}
+
+.timeline-step__phase {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-steel);
+}
+
+.timeline-step__title {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  line-height: 1.3;
+}
+
+.timeline-step__desc {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Expanded Vertical Process List (process.html) */
+.process-vertical {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.process-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 768px) {
+  .process-row {
+    grid-template-columns: 110px 1fr auto;
+    align-items: start;
+    gap: var(--space-6);
+  }
+}
+
+.process-row__badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.process-row__num {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  line-height: 1;
+}
+
+.process-row__month {
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-steel);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-top: 4px;
+}
+
+/* ---------- 5. 3-Bucket Fee Cards ---------- */
+.bucket-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-navy);
+  color: var(--color-gold-light);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 800;
+  margin-bottom: var(--space-4);
+}
+
+/* ---------- 6. Eligibility Calculator ---------- */
+.calc-shell {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.4rem, 3vw, 2.4rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.calc-results {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--color-mist);
+}
+
+.calc-match-card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  border: 1.5px solid var(--color-mist);
+  background-color: var(--color-bg);
+  height: 100%;
+}
+
+.calc-match-card.is-best {
+  border-color: var(--color-emerald);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.calc-match-card__cost {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  margin: var(--space-2) 0;
+}
+
+/* ---------- 7. Inner Page Hero Banner ---------- */
+.page-hero {
+  background-color: var(--color-navy);
+  color: var(--color-on-dark);
+  padding-block: clamp(3rem, 5.5vw, 4.75rem);
+  border-bottom: 1px solid var(--color-on-dark-line);
+}
+
+.page-hero h1 {
+  color: var(--color-surface);
+  max-width: 18ch;
+}
+
+.page-hero__lead {
+  margin-top: var(--space-4);
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--color-on-dark-muted);
+  max-width: 60ch;
+}
+
+.page-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: var(--space-5);
+}
+
+.page-hero__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .page-hero__grid {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  }
+}
+
+.hero-stat-box {
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--color-on-dark-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero-stat-box__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-on-dark-line);
+}
+
+.hero-stat-box__row:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.hero-stat-box__label {
+  font-size: 0.875rem;
+  color: var(--color-on-dark-muted);
+}
+
+.hero-stat-box__val {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-gold-light);
+  text-align: right;
+}
+
+/* ---------- 8. Pre-Footer CTA Band ---------- */
+.cta-band {
+  background-color: var(--color-navy);
+  color: var(--color-on-dark);
+  border-radius: var(--radius-xl);
+  padding: clamp(2.25rem, 5vw, 3.75rem);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .cta-band {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  }
+}
+
+.cta-band h2 {
+  color: var(--color-surface);
+}
+
+.cta-band p {
+  color: var(--color-on-dark-muted);
+  margin-top: var(--space-3);
+  max-width: 56ch;
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 540px) and (max-width: 899px) {
+  .cta-band__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+/* ---------- 9. Quick Assessment Split Box ---------- */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .split-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .split-grid--asym {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  }
+}
+
+/* ---------- 10. Placeholder Slot Style (User-Fill Team/Office Cards) ---------- */
+.placeholder-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 2px dashed rgba(232, 185, 74, 0.55);
+  background-color: rgba(255, 255, 255, 0.06);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-gold-light);
+  margin-bottom: var(--space-4);
+}
+
+.placeholder-avatar--light {
+  background-color: var(--color-champagne);
+  border-color: var(--color-gold);
+  color: var(--color-navy);
+}
+
+/* ---------- 11. Article Cards (Guides) ---------- */
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+  margin-bottom: var(--space-3);
+}
+
+.guide-article {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.4rem, 3vw, 2.25rem);
+  margin-bottom: var(--space-6);
+}
+
+.guide-article h2 {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  margin-bottom: var(--space-3);
+}
+
+.guide-article h3 {
+  font-size: 1.125rem;
+  margin: var(--space-5) 0 var(--space-2);
+}
+
+/* ---------- 12. Slot Radio Pills (Contact PKT Slots) ---------- */
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .slot-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.slot-option input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.slot-option label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--color-mist-dark);
+  background-color: var(--color-surface);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  cursor: pointer;
+  transition: all var(--dur-fast) ease;
+}
+
+.slot-option input:checked + label {
+  background-color: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-gold-light);
+}
+
+.slot-option input:focus-visible + label {
+  outline: 2.5px solid var(--color-gold);
+  outline-offset: 2px;
+}
+
+/* ---------- 13. Legal Prose ---------- */
+.legal-content {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-mist);
+  border-radius: var(--radius-lg);
+  padding: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.legal-content h2 {
+  font-size: 1.35rem;
+  margin-top: var(--space-8);
+  margin-bottom: var(--space-3);
+}
+
+.legal-content h2:first-child {
+  margin-top: 0;
+}
+
+.legal-content ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-bottom: var(--space-4);
+}
+
+.legal-content li {
+  margin-bottom: var(--space-2);
+}

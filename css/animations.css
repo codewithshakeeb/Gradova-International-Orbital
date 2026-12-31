@@ -1,0 +1,132 @@
+/* ==========================================================================
+   Gradova International — Hardware-Accelerated Scroll & Hero Animations
+   Strictly respects prefers-reduced-motion. Content never stuck hidden.
+   ========================================================================== */
+
+/* Hero Globe SVG animations (preserved from approved Main (1).html) */
+.gdv-flow {
+  animation: gdv-flow 1.4s linear infinite;
+}
+
+.gdv-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gdv-pulse 2.4s ease-out infinite;
+}
+
+@keyframes gdv-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes gdv-pulse {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(3.6); opacity: 0; }
+}
+
+/* Above-the-fold Hero Reveal */
+.hero-animate {
+  animation: heroRise 700ms var(--ease-out) both;
+}
+
+.hero-animate--delay {
+  animation-delay: 140ms;
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll Reveals (only applied when JS adds .js-anim to <html>) */
+.js-anim .reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-slow) var(--ease-out),
+              transform var(--dur-slow) var(--ease-out);
+  will-change: opacity, transform;
+}
+
+.js-anim .reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-anim .reveal-fade {
+  opacity: 0;
+  transition: opacity 600ms ease-out;
+  will-change: opacity;
+}
+
+.js-anim .reveal-fade.is-visible {
+  opacity: 1;
+}
+
+/* Staggered Grid Children */
+.js-anim .stagger-grid > * {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 600ms var(--ease-out),
+              transform 600ms var(--ease-out);
+}
+
+.js-anim .stagger-grid.is-visible > * {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.js-anim .stagger-grid.is-visible > *:nth-child(2) { transition-delay: 80ms; }
+.js-anim .stagger-grid.is-visible > *:nth-child(3) { transition-delay: 160ms; }
+.js-anim .stagger-grid.is-visible > *:nth-child(4) { transition-delay: 240ms; }
+.js-anim .stagger-grid.is-visible > *:nth-child(5) { transition-delay: 320ms; }
+.js-anim .stagger-grid.is-visible > *:nth-child(6) { transition-delay: 400ms; }
+.js-anim .stagger-grid.is-visible > *:nth-child(7) { transition-delay: 480ms; }
+
+/* Timeline Progress Line Draw */
+.timeline-line__fill {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 950ms var(--ease-out);
+}
+
+.timeline-track.is-visible .timeline-line__fill {
+  transform: scaleX(1);
+}
+
+/* Reduced Motion Accessibility Safeguard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .gdv-flow,
+  .gdv-pulse,
+  .hero-animate,
+  .hero-animate--delay {
+    animation: none !important;
+  }
+  .gdv-pulse {
+    opacity: 0;
+  }
+  .js-anim .reveal-up,
+  .js-anim .reveal-fade,
+  .js-anim .stagger-grid > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .timeline-line__fill {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+  .btn:hover,
+  .card:hover,
+  .wa-fab:hover {
+    transform: none !important;
+  }
+}
