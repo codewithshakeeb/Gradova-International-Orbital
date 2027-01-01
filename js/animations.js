@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Gradova International — Scroll Reveals & Subtle KPI Count-Up
+   Gradova International — Scroll Reveals, Slide Choreography & KPI Count-Up
    Hardware-accelerated IntersectionObserver with prefers-reduced-motion guard.
    ========================================================================== */
 
@@ -9,50 +9,50 @@
   const prefersReduced = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  const targets = document.querySelectorAll('.reveal-up, .reveal-fade, .stagger-grid, .timeline-track');
+  const targets = document.querySelectorAll(
+    '.reveal-up, .reveal-fade, .slide-in-left, .slide-in-right, .stagger-grid, .timeline-track'
+  );
 
   if (prefersReduced || !('IntersectionObserver' in window)) {
     targets.forEach(function (el) {
       el.classList.add('is-visible');
     });
-    return;
-  }
+  } else {
+    document.documentElement.classList.add('js-anim');
 
-  // Enable CSS hidden-until-observed state only when JS & IO are active
-  document.documentElement.classList.add('js-anim');
+    const observer = new IntersectionObserver(
+      function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      }
+    );
 
-  const observer = new IntersectionObserver(
-    function (entries, obs) {
-      entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
+    targets.forEach(function (el) {
+      observer.observe(el);
+    });
+
+    // Safety net: ensure above-the-fold elements never remain hidden
+    setTimeout(function () {
+      targets.forEach(function (el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight + 100) {
+          el.classList.add('is-visible');
         }
       });
-    },
-    {
-      threshold: 0.12,
-      rootMargin: '0px 0px -48px 0px'
-    }
-  );
-
-  targets.forEach(function (el) {
-    observer.observe(el);
-  });
-
-  // Safety net: ensure nothing stays hidden after initial load
-  setTimeout(function () {
-    targets.forEach(function (el) {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 120) {
-        el.classList.add('is-visible');
-      }
-    });
-  }, 900);
+    }, 850);
+  }
 
   // Subtle KPI Number Count-Up for [data-count-to] elements
   const counters = document.querySelectorAll('[data-count-to]');
-  if (counters.length > 0) {
+  if (counters.length > 0 && !prefersReduced && 'IntersectionObserver' in window) {
     const countObserver = new IntersectionObserver(
       function (entries, obs) {
         entries.forEach(function (entry) {
@@ -64,7 +64,7 @@
           const decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
           if (isNaN(targetVal)) return;
 
-          const duration = 900;
+          const duration = 950;
           const start = performance.now();
 
           function tick(now) {
@@ -84,11 +84,23 @@
           obs.unobserve(el);
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.3 }
     );
 
     counters.forEach(function (c) {
       countObserver.observe(c);
     });
   }
+
+  // Horizontal Slider Arrow Controls (Tablet / Mobile carousels)
+  document.querySelectorAll('[data-slider-prev], [data-slider-next]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const targetId = btn.getAttribute('data-slider-prev') || btn.getAttribute('data-slider-next');
+      const track = document.getElementById(targetId);
+      if (!track) return;
+      const isNext = btn.hasAttribute('data-slider-next');
+      const step = Math.max(280, Math.round(track.clientWidth * 0.8));
+      track.scrollBy({ left: isNext ? step : -step, behavior: prefersReduced ? 'auto' : 'smooth' });
+    });
+  });
 })();

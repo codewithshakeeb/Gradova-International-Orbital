@@ -150,19 +150,18 @@
 
 .brand-emblem {
   width: 44px;
-  height: 42px;
+  height: 41px;
   object-fit: contain;
-  background-color: var(--color-surface);
-  border-radius: 10px;
-  padding: 3px;
+  background: transparent;
+  padding: 0;
   flex-shrink: 0;
 }
 
 .brand-wordmark {
   font-family: var(--font-heading);
-  font-size: 1.125rem;
+  font-size: 1.1rem;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.015em;
   line-height: 1;
   color: var(--color-surface);
   white-space: nowrap;
@@ -666,6 +665,18 @@
   transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
 }
 
+/* Custom editorial select styling with #2A3441 SVG chevron */
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232A3441' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 13px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+
 .form-input::placeholder,
 .form-textarea::placeholder {
   color: var(--color-muted);
@@ -951,12 +962,63 @@
   color: var(--color-navy);
 }
 
+/* ---------- Media Frames (Hover Zoom + Zero CLS) ---------- */
+.media-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-mist);
+  background-color: var(--color-steel-light);
+}
+
+.media-frame--16-10 {
+  aspect-ratio: 16 / 10;
+}
+
+.media-frame--16-9 {
+  aspect-ratio: 16 / 9;
+}
+
+.media-frame--4-3 {
+  aspect-ratio: 4 / 3;
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 600ms var(--ease-out);
+}
+
+.card:hover .media-frame img,
+.media-frame:hover img {
+  transform: scale(1.04);
+}
+
+.card--media {
+  padding: 0;
+  overflow: hidden;
+}
+
+.card--media .media-frame {
+  border: 0;
+  border-bottom: 1px solid var(--color-mist);
+  border-radius: 0;
+}
+
+.card--media__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: clamp(1.25rem, 2vw, 1.65rem);
+}
+
 /* ---------- Floating WhatsApp FAB ---------- */
 .wa-fab {
   position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: var(--z-fab);
+  right: 24px;
+  bottom: 24px;
+  z-index: 40;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -965,7 +1027,7 @@
   border-radius: 50%;
   background-color: var(--color-emerald);
   color: var(--color-surface);
-  box-shadow: 0 10px 26px rgba(6, 40, 73, 0.25);
+  box-shadow: 0 10px 26px rgba(6, 40, 73, 0.28);
   transition: transform var(--dur-base) var(--ease-out), background-color var(--dur-fast) ease;
 }
 
@@ -985,7 +1047,7 @@
   background-color: var(--color-navy);
   color: var(--color-on-dark);
   padding-top: clamp(3.5rem, 6vw, 5rem);
-  padding-bottom: 2rem;
+  padding-bottom: clamp(5.5rem, 8vw, 6.25rem);
   border-top: 1px solid var(--color-on-dark-line);
 }
 
@@ -1007,12 +1069,47 @@
   }
 }
 
-.footer-brand-logo {
-  width: 196px;
-  background-color: var(--color-surface);
-  border-radius: var(--radius-md);
-  padding: 10px 14px;
+.footer-brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   margin-bottom: var(--space-4);
+  text-decoration: none;
+}
+
+.footer-brand-mark img {
+  width: 52px;
+  height: 48px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-brand-wordmark {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.footer-brand-wordmark__name {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  color: var(--color-surface);
+}
+
+.footer-brand-wordmark__name strong {
+  font-weight: 800;
+}
+
+.footer-brand-wordmark__sub {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-gold-light);
+  margin-top: 4px;
 }
 
 .footer-tagline {

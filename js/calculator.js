@@ -63,7 +63,7 @@
 
     if (italyScore >= 82) italyFit = 'High Fit';
     else if (italyScore >= 62) italyFit = 'Good Fit';
-    else italyFit = 'Conditional / Plan Ahead';
+    else italyFit = 'Plan Ahead';
 
     // 2. GERMANY Evaluation (2027 official benchmarks)
     const germanyBlockedEur = 11904;
@@ -110,7 +110,7 @@
 
     if (germanyScore >= 82) germanyFit = 'High Fit';
     else if (germanyScore >= 60) germanyFit = 'Good Fit';
-    else germanyFit = 'Challenging / Needs Prep';
+    else germanyFit = 'Needs Prep';
 
     // 3. TURKEY Evaluation (2027 Dual-Track: Private & YTB)
     const turkeyPrivateLowUsd = 1800;
@@ -154,13 +154,13 @@
 
     if (turkeyScore >= 82) turkeyFit = 'High Fit';
     else if (turkeyScore >= 64) turkeyFit = 'Good Fit';
-    else turkeyFit = 'YTB Scholarship Track';
+    else turkeyFit = 'YTB Track';
 
     const results = [
       {
         key: 'italy',
         name: 'Italy',
-        tag: 'Public Unis + DSU',
+        tag: 'Public + DSU',
         score: Math.max(0, Math.min(100, italyScore)),
         fit: italyFit,
         costHeadline: '€10,179.85 proof',
@@ -172,7 +172,7 @@
       {
         key: 'germany',
         name: 'Germany',
-        tag: 'Tuition-Free + DAAD',
+        tag: 'Tuition-Free',
         score: Math.max(0, Math.min(100, germanyScore)),
         fit: germanyFit,
         costHeadline: '€11,904 / yr Blocked',
@@ -184,7 +184,7 @@
       {
         key: 'turkey',
         name: 'Turkey',
-        tag: 'Private + YTB Funded',
+        tag: 'Private + YTB',
         score: Math.max(0, Math.min(100, turkeyScore)),
         fit: turkeyFit,
         costHeadline: '$1,800 – $12,000 / yr',
@@ -242,14 +242,14 @@
       const notesList = compact ? item.notes.slice(0, 2) : item.notes;
       return (
         '<div class="calc-match-card' + (isBest ? ' is-best' : '') + '">' +
-          '<div class="flex-between mb-2">' +
-            '<span class="badge ' + badgeClass + '">' + (isBest ? 'Best Match · ' : '') + item.fit + '</span>' +
+          '<div class="calc-match-card__badges">' +
+            '<span class="badge ' + badgeClass + '">' + (isBest ? 'Top Match' : item.fit) + '</span>' +
             '<span class="badge badge--gold">' + item.tag + '</span>' +
           '</div>' +
-          '<h3>' + item.name + '</h3>' +
+          '<h3 class="calc-match-card__title">' + item.name + '</h3>' +
           '<div class="calc-match-card__cost">' + item.costHeadline + '</div>' +
-          '<p class="text-muted" style="font-size:0.875rem;margin-bottom:12px;">' + item.costSub + '</p>' +
-          '<ul class="check-list" style="margin-bottom:16px;">' +
+          '<p class="text-muted" style="font-size:0.85rem;margin-bottom:12px;">' + item.costSub + '</p>' +
+          '<ul class="check-list" style="margin-bottom:16px;font-size:0.875rem;">' +
             notesList.map(function (n) {
               return '<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12l5 5L20 7"/></svg><span>' + n + '</span></li>';
             }).join('') +
@@ -264,13 +264,13 @@
     container.innerHTML =
       '<div class="flex-between mb-4">' +
         '<div>' +
-          '<span class="badge badge--emerald">Instant Estimate Complete</span>' +
-          '<h3 style="margin-top:8px;">Top Recommended Destination: ' + best.name + '</h3>' +
+          '<span class="badge badge--emerald">Instant 2027 Estimate</span>' +
+          '<h3 style="margin-top:8px;">Recommended Fit: ' + best.name + '</h3>' +
         '</div>' +
-        '<a href="' + data.waUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">Send Result on WhatsApp &rarr;</a>' +
+        '<a href="' + data.waUrl + '" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">Chat on WhatsApp &rarr;</a>' +
       '</div>' +
-      '<div class="grid grid-3">' + cardsHtml + '</div>' +
-      '<p class="form-hint mt-4">Illustrative planning estimate using EUR 1 ≈ PKR ' + EUR_TO_PKR + ' and USD 1 ≈ PKR ' + USD_TO_PKR + '. Final tuition, scholarship awards, and embassy financial proof rules are determined solely by universities and embassies. Gradova International does not guarantee admissions or visas.</p>';
+      '<div class="calc-match-grid">' + cardsHtml + '</div>' +
+      '<p class="form-hint mt-4">Illustrative planning estimate (EUR 1 ≈ PKR ' + EUR_TO_PKR + ', USD 1 ≈ PKR ' + USD_TO_PKR + '). Final tuition, scholarships, and visa proof rules are determined solely by universities and embassies.</p>';
   }
 
   document.querySelectorAll('[data-calculator-form]').forEach(function (form) {
