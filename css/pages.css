@@ -94,6 +94,24 @@
   padding-top: 6px;
 }
 
+/* Restored Hero Orbital Globe Frame */
+.gdv-hero__globe {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.gdv-hero__globe-frame {
+  width: 100%;
+  max-width: 520px;
+}
+
+.gdv-hero__globe-frame svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
 /* Framed Architectural Hero Photo */
 .gdv-hero__visual {
   position: relative;

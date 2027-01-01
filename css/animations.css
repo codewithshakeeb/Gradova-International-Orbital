@@ -3,6 +3,27 @@
    Strictly respects prefers-reduced-motion. Content never stuck hidden.
    ========================================================================== */
 
+/* Hero Globe SVG orbital animations */
+.gdv-flow {
+  animation: gdv-flow 1.4s linear infinite;
+}
+
+.gdv-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gdv-pulse 2.4s ease-out infinite;
+}
+
+@keyframes gdv-flow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes gdv-pulse {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(3.6); opacity: 0; }
+}
+
 /* Above-the-fold Hero Choreography */
 .hero-animate {
   animation: heroRise 720ms var(--ease-out) both;
@@ -194,8 +215,13 @@
     scroll-behavior: auto;
   }
   .hero-animate,
-  .hero-animate--delay {
+  .hero-animate--delay,
+  .gdv-flow,
+  .gdv-pulse {
     animation: none !important;
+  }
+  .gdv-pulse {
+    opacity: 0;
   }
   .js-anim .reveal-up,
   .js-anim .slide-in-left,
