@@ -25,11 +25,11 @@
     return 'https://wa.me/?text=' + encoded;
   };
 
-  // Sticky Header Elevation
+  // Transparent-to-White Sticky Header Elevation (> 40px scroll)
   const header = document.querySelector('.site-header');
   if (header) {
     const onScroll = function () {
-      if (window.scrollY > 36) {
+      if (window.scrollY > 40) {
         header.classList.add('is-scrolled');
       } else {
         header.classList.remove('is-scrolled');
@@ -38,6 +38,27 @@
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
   }
+
+  // Folder-Tabbed Credentials & Proof Switcher
+  document.querySelectorAll('[data-folder-tabs]').forEach(function (card) {
+    const tabs = card.querySelectorAll('[data-tab-target]');
+    const panels = card.querySelectorAll('[data-tab-panel]');
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        const target = tab.getAttribute('data-tab-target');
+        tabs.forEach(function (t) {
+          const active = t === tab;
+          t.classList.toggle('is-active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+        panels.forEach(function (p) {
+          const show = p.getAttribute('data-tab-panel') === target;
+          p.hidden = !show;
+          p.classList.toggle('is-active', show);
+        });
+      });
+    });
+  });
 
   // Mobile Slide-Out Drawer
   const menuToggle = document.querySelector('[data-menu-open]');

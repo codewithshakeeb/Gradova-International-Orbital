@@ -1,45 +1,69 @@
 /* ==========================================================================
-   Gradova International — Page-Specific Editorial Layouts
-   Architectural Hero, Steel-Blue Anchors, Image-Backed Destinations,
-   Sticky Services Split, Precision 7-Step Roadmap, Matcher, Inner Heroes
+   Gradova International — Lounge Lizard Color Cadence & Editorial Layouts
+   13-Section Full-Bleed Rhythm: Navy -> White -> Navy -> Porcelain ->
+   White -> Gold -> Lifted Navy -> Champagne -> Photo Scrim -> White ->
+   Porcelain -> Gold ("Let's Plan Your Degree") -> Navy -> #041B32 Legal
    ========================================================================== */
 
-/* ---------- 1. Homepage Architectural Editorial Hero ---------- */
-.gdv-hero {
+/* ---------- 1. Asymmetric Full-Bleed Split Hero (#062849 + Photo Scrim) ---------- */
+.ll-hero {
   position: relative;
   background-color: var(--color-navy);
   color: var(--color-on-dark);
   overflow: clip;
-  border-bottom: 1px solid var(--color-on-dark-line);
+  padding-top: var(--header-height);
 }
 
-.gdv-hero::before {
-  content: "";
+.ll-hero__bg {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #062849 0%, #041d36 100%);
-  pointer-events: none;
+  z-index: 0;
 }
 
-.gdv-hero__inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: 1fr;
-  align-items: center;
-  gap: clamp(2rem, 4vw, 3.5rem);
-  padding-top: clamp(2.5rem, 4.5vw, 3.75rem);
-  padding-bottom: clamp(2rem, 3.5vw, 2.75rem);
+.ll-hero__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.34;
 }
 
 @media (min-width: 960px) {
-  .gdv-hero__inner {
-    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
-    min-height: 540px;
+  .ll-hero__bg {
+    left: 44%;
+  }
+  .ll-hero__bg img {
+    opacity: 0.9;
+  }
+  .ll-hero__bg::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #062849 0%, rgba(6, 40, 73, 0.72) 28%, rgba(6, 40, 73, 0.32) 72%, rgba(6, 40, 73, 0.45) 100%);
   }
 }
 
-.gdv-hero__copy {
+.ll-hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(6, 40, 73, 0.65) 0%, rgba(6, 40, 73, 0.35) 55%, rgba(6, 40, 73, 0.94) 100%);
+  pointer-events: none;
+}
+
+.ll-hero__inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2rem;
+  padding-top: clamp(3.25rem, 6vw, 5.25rem);
+  padding-bottom: clamp(2.5rem, 4vw, 3.75rem);
+  min-height: clamp(500px, 68vh, 650px);
+}
+
+.ll-hero__copy {
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -68,9 +92,9 @@
 
 .gdv-hero__title {
   color: var(--color-surface);
-  font-size: clamp(2.35rem, 4.3vw, 3.65rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.45rem, 4.6vw, 4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
   font-weight: 800;
   text-wrap: pretty;
 }
@@ -80,10 +104,10 @@
 }
 
 .gdv-hero__lead {
-  font-size: clamp(1.05rem, 1.25vw, 1.15rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.18rem);
   line-height: 1.65;
-  color: var(--color-on-dark-muted);
-  max-width: 52ch;
+  color: #E2ECF7;
+  max-width: 50ch;
   margin: 0;
 }
 
@@ -94,91 +118,10 @@
   padding-top: 6px;
 }
 
-/* Restored Hero Orbital Globe Frame */
-.gdv-hero__globe {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.gdv-hero__globe-frame {
-  width: 100%;
-  max-width: 520px;
-}
-
-.gdv-hero__globe-frame svg {
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-/* Framed Architectural Hero Photo */
-.gdv-hero__visual {
-  position: relative;
-}
-
-.hero-photo-frame {
-  position: relative;
-  border-radius: var(--radius-xl);
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 24px 60px rgba(4, 29, 54, 0.48);
-  aspect-ratio: 16 / 10;
-  background-color: var(--color-navy-deep);
-}
-
-.hero-photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-photo-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(6, 40, 73, 0.04) 55%, rgba(6, 40, 73, 0.58) 100%);
-  pointer-events: none;
-}
-
-.hero-photo-caption {
-  position: absolute;
-  left: 18px;
-  right: 18px;
-  bottom: 16px;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.hero-corridor-pills {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.hero-corridor-pills span {
-  padding: 5px 11px;
-  border-radius: var(--radius-pill);
-  background-color: rgba(6, 40, 73, 0.82);
-  border: 1px solid rgba(232, 185, 74, 0.45);
-  color: var(--color-surface);
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  backdrop-filter: blur(6px);
-}
-
-/* Hero 4-Step Strip */
+/* 4-Step Hero Strip */
 .gdv-hero__steps {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   display: grid;
   grid-template-columns: 1fr;
   gap: 18px;
@@ -203,7 +146,7 @@
   align-items: flex-start;
   gap: 14px;
   padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
   transition: border-color var(--dur-base) ease, transform var(--dur-base) ease;
 }
 
@@ -214,7 +157,7 @@
 
 .gdv-step__num {
   font-family: var(--font-heading);
-  font-size: 0.8125rem;
+  font-size: 0.85rem;
   font-weight: 800;
   color: var(--color-gold-light);
   padding-top: 2px;
@@ -222,100 +165,77 @@
 
 .gdv-step__title {
   font-family: var(--font-heading);
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--color-surface);
 }
 
 .gdv-step__desc {
   font-size: 0.85rem;
-  color: var(--color-on-dark-muted);
+  color: #D2DFEE;
   margin-top: 2px;
 }
 
-/* ---------- 2. Official 2027 Financial Anchors Strip ---------- */
-.anchors-strip {
-  background-color: var(--color-surface);
-  border-bottom: 1px solid var(--color-mist);
-}
-
-.anchors-grid {
+/* ---------- 2. Section 2 — Open Oversized Performance Numbers (35/65 Split, #FFFFFF) ---------- */
+.perf-split {
   display: grid;
   grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4rem);
+  align-items: start;
 }
 
-@media (min-width: 640px) {
-  .anchors-grid {
+@media (min-width: 960px) {
+  .perf-split {
+    grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+  }
+}
+
+.perf-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(1.75rem, 3vw, 2.75rem) clamp(1.5rem, 3vw, 3rem);
+}
+
+@media (min-width: 600px) {
+  .perf-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (min-width: 1024px) {
-  .anchors-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
+.perf-stat {
+  border-top: 2px solid var(--color-mist);
+  padding-top: 18px;
 }
 
-.anchor-item {
-  position: relative;
-  padding: 26px 22px 24px;
-  border-bottom: 1px solid var(--color-mist);
-}
-
-.anchor-item::before {
-  content: "";
-  display: block;
-  width: 32px;
-  height: 2.5px;
-  background-color: var(--color-steel);
-  border-radius: 2px;
-  margin-bottom: 12px;
-}
-
-@media (min-width: 640px) {
-  .anchor-item:nth-child(odd) {
-    border-right: 1px solid var(--color-mist);
-  }
-}
-
-@media (min-width: 1024px) {
-  .anchor-item {
-    border-bottom: 0;
-    border-right: 1px solid var(--color-mist);
-  }
-  .anchor-item:last-child {
-    border-right: 0;
-  }
-}
-
-.anchor-item__value {
+.perf-stat__num {
   font-family: var(--font-heading);
-  font-size: clamp(1.4rem, 1.9vw, 1.75rem);
+  font-size: clamp(2.15rem, 3.6vw, 3.1rem);
   font-weight: 800;
   color: var(--color-navy);
   letter-spacing: -0.025em;
-  line-height: 1.15;
+  line-height: 1.05;
 }
 
-.anchor-item__label {
-  font-size: 0.9rem;
+.perf-stat__label {
+  font-size: 0.95rem;
   color: var(--color-muted);
-  margin-top: 6px;
-  line-height: 1.45;
+  margin-top: 8px;
+  line-height: 1.5;
+  max-width: 30ch;
 }
 
-.anchor-item__tag {
+.perf-stat__tag {
   display: inline-block;
-  margin-top: 10px;
+  margin-top: 8px;
   font-family: var(--font-heading);
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-steel);
 }
 
-/* ---------- 3. Destination Cards ---------- */
+/* ---------- 3. Destination Showcase Cards (on Midnight Navy Full-Bleed) ---------- */
 .dest-card__head {
   display: flex;
   align-items: center;
@@ -388,7 +308,7 @@
   margin-top: 3px;
 }
 
-/* ---------- 4. Asymmetric 60-Second Matcher Split ---------- */
+/* ---------- 4. Asymmetric 60-Second Matcher Split (#F8FAFC) ---------- */
 .matcher-split {
   display: grid;
   grid-template-columns: 1fr;
@@ -398,7 +318,7 @@
 
 @media (min-width: 1024px) {
   .matcher-split {
-    grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
+    grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
   }
 }
 
@@ -463,7 +383,6 @@
   box-shadow: var(--shadow-sm);
 }
 
-/* Uniform badge row so Italy, Germany, Turkey titles & prices align strictly */
 .calc-match-card__badges {
   display: flex;
   align-items: center;
@@ -489,7 +408,7 @@
 
 .calc-match-card__cost {
   font-family: var(--font-heading);
-  font-size: 1.28rem;
+  font-size: 1.26rem;
   font-weight: 800;
   color: var(--color-navy);
   margin: 6px 0 4px;
@@ -498,69 +417,111 @@
   align-items: center;
 }
 
-/* ---------- 5. Editorial Sticky-Left Services Layout ---------- */
+/* ---------- 5. Sticky-Left Solutions Accordion (#FFFFFF) ---------- */
 .services-editorial {
   display: grid;
   grid-template-columns: 1fr;
-  gap: clamp(2rem, 4vw, 3.5rem);
+  gap: clamp(2rem, 4vw, 4rem);
   align-items: start;
 }
 
 @media (min-width: 1024px) {
   .services-editorial {
-    grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+    grid-template-columns: minmax(0, 0.38fr) minmax(0, 0.62fr);
   }
   .services-editorial__intro {
     position: sticky;
-    top: calc(var(--header-height) + 28px);
+    top: calc(var(--header-height) + 32px);
   }
 }
 
-.services-list-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-5);
+/* ---------- 6. High-Impact Education Gold Accent Band (#D49B27) ---------- */
+.band-gold {
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+  padding-block: clamp(4rem, 7vw, 6.25rem);
+  position: relative;
+  overflow: clip;
 }
 
-@media (min-width: 640px) {
-  .services-list-grid {
+.band-gold h2,
+.band-gold h3 {
+  color: var(--color-navy);
+}
+
+.band-gold p {
+  color: var(--color-charcoal-deep);
+}
+
+.gold-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .gold-split {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+.gold-pillars {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+}
+
+@media (min-width: 600px) {
+  .gold-pillars {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-.service-item {
-  display: flex;
-  flex-direction: column;
-  padding: 22px;
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-mist);
-  background-color: var(--color-bg);
-  transition: transform var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
-  height: 100%;
+.gold-pillar {
+  border-top: 1.5px solid rgba(6, 40, 73, 0.28);
+  padding-top: 14px;
 }
 
-.service-item:hover {
-  transform: translateY(-3px);
-  border-color: var(--color-steel);
-  box-shadow: var(--shadow-sm);
-  background-color: var(--color-surface);
+.gold-pillar h3 {
+  font-size: 1.15rem;
+  margin-bottom: 6px;
 }
 
-.service-item .card__icon {
-  margin-bottom: var(--space-4);
+.gold-pillar p {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  margin: 0;
 }
 
-.service-item h3 {
-  font-size: 1.1rem;
-  margin-bottom: 8px;
+.btn--navy-inverted {
+  background-color: var(--color-navy);
+  color: var(--color-surface);
+  box-shadow: 0 10px 24px rgba(6, 40, 73, 0.24);
 }
 
-.service-item p {
-  font-size: 0.9375rem;
-  color: var(--color-muted);
+.btn--navy-inverted:hover {
+  background-color: var(--color-navy-deep);
+  color: var(--color-surface);
+  transform: translateY(-2px);
 }
 
-/* ---------- 6. Precision 7-Step Roadmap (No Protruding Line!) ---------- */
+/* ---------- 7. Lifted Navy 7-Step Roadmap (#0A355F, zero gap under Gold) ---------- */
+.band-lifted-navy {
+  background-color: var(--color-navy-lifted);
+  color: var(--color-on-dark);
+  padding-block: clamp(4rem, 7vw, 6rem);
+}
+
+.band-lifted-navy h2,
+.band-lifted-navy h3 {
+  color: var(--color-surface);
+}
+
+.band-lifted-navy p {
+  color: var(--color-on-dark-muted);
+}
+
 .timeline-track {
   position: relative;
 }
@@ -574,11 +535,10 @@
     display: block;
     position: absolute;
     top: 28px;
-    /* Exact center of step 01 to center of step 07 (1/14th inset each side) */
     left: calc(100% / 14);
     right: calc(100% / 14);
     height: 3px;
-    background-color: var(--color-mist-dark);
+    background-color: rgba(255, 255, 255, 0.2);
     border-radius: 3px;
     overflow: hidden;
     z-index: 1;
@@ -610,8 +570,8 @@
   flex-direction: column;
   gap: 8px;
   padding: 18px 16px;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-mist);
+  background-color: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-md);
 }
 
@@ -633,14 +593,14 @@
   border-radius: 50%;
   background-color: var(--color-navy);
   color: var(--color-gold-light);
-  border: 4px solid var(--color-bg);
+  border: 3px solid var(--color-navy-lifted);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
   font-size: 0.95rem;
   font-weight: 800;
-  box-shadow: var(--shadow-xs);
+  box-shadow: 0 4px 14px rgba(4, 27, 50, 0.35);
 }
 
 .timeline-step__phase {
@@ -649,20 +609,20 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--color-steel);
+  color: var(--color-gold-light);
 }
 
 .timeline-step__title {
   font-family: var(--font-heading);
-  font-size: 0.96rem;
+  font-size: 0.98rem;
   font-weight: 700;
-  color: var(--color-navy);
+  color: var(--color-surface);
   line-height: 1.3;
 }
 
 .timeline-step__desc {
   font-size: 0.84rem;
-  color: var(--color-muted);
+  color: #D2DFEE;
   line-height: 1.48;
   margin: 0;
 }
@@ -716,7 +676,7 @@
   margin-top: 4px;
 }
 
-/* ---------- 7. 3-Bucket Fee Cards ---------- */
+/* ---------- 8. 3-Bucket Fee Cards ---------- */
 .bucket-num {
   display: inline-flex;
   align-items: center;
@@ -732,11 +692,251 @@
   margin-bottom: var(--space-4);
 }
 
-/* ---------- 8. Balanced Inner Page Hero Banner ---------- */
+/* ---------- 9. Credentials Bookend (Photo Scrim + Floating White Folder Card) ---------- */
+.band-credentials {
+  position: relative;
+  background-color: var(--color-navy);
+  color: var(--color-on-dark);
+  padding-block: clamp(4.25rem, 7vw, 6.5rem);
+  overflow: clip;
+}
+
+.band-credentials__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.band-credentials__bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+}
+
+.band-credentials__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, rgba(6, 40, 73, 0.94) 0%, rgba(6, 40, 73, 0.78) 60%, rgba(4, 27, 50, 0.9) 100%);
+}
+
+.credentials-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .credentials-grid {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  }
+}
+
+.band-credentials h2 {
+  color: var(--color-surface);
+}
+
+.band-credentials p {
+  color: #D2DFEE;
+}
+
+/* Floating Folder-Tabbed White Card */
+.folder-card {
+  position: relative;
+  color: var(--color-charcoal);
+}
+
+.folder-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+.folder-tab {
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  background-color: rgba(255, 255, 255, 0.14);
+  color: var(--color-surface);
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  transition: background-color var(--dur-fast) ease, color var(--dur-fast) ease;
+}
+
+.folder-tab:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.folder-tab.is-active {
+  background-color: var(--color-surface);
+  border-color: var(--color-surface);
+  color: var(--color-navy);
+}
+
+.folder-body {
+  background-color: var(--color-surface);
+  border-radius: 0 18px 18px 18px;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  box-shadow: 0 22px 54px rgba(4, 27, 50, 0.42);
+}
+
+.folder-panel h3 {
+  color: var(--color-navy);
+  margin-bottom: 10px;
+}
+
+.folder-panel p {
+  color: var(--color-charcoal);
+}
+
+/* ---------- 10. Borderless Editorial Resource Library (#FFFFFF) ---------- */
+.guide-bare {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.guide-bare .media-frame {
+  margin-bottom: var(--space-4);
+}
+
+.guide-bare h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+}
+
+.guide-bare p {
+  font-size: 0.94rem;
+  color: var(--color-muted);
+}
+
+.guide-bare__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 12px;
+  font-family: var(--font-heading);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--color-mist-dark);
+  text-underline-offset: 4px;
+  transition: color var(--dur-fast) ease, text-decoration-color var(--dur-fast) ease;
+}
+
+.guide-bare__link:hover {
+  color: var(--color-gold);
+  text-decoration-color: var(--color-gold);
+}
+
+/* ---------- 11. Closing Gold Lead Capture Band ("Let's Plan Your Degree.") ---------- */
+.lets-talk-band {
+  position: relative;
+  background-color: var(--color-gold);
+  color: var(--color-navy);
+  padding-block: clamp(4.25rem, 7vw, 6.5rem);
+  overflow: clip;
+}
+
+.lets-talk-watermark {
+  position: absolute;
+  right: -90px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 520px;
+  height: 520px;
+  opacity: 0.08;
+  pointer-events: none;
+  color: var(--color-navy);
+}
+
+.lets-talk-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2.25rem, 5vw, 4rem);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .lets-talk-grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+}
+
+.lets-talk-title {
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  line-height: 1.02;
+  color: var(--color-navy);
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.lets-talk-copy {
+  margin-top: 16px;
+  font-size: 1.0625rem;
+  color: var(--color-charcoal-deep);
+  max-width: 44ch;
+}
+
+.underline-form .form-label {
+  color: var(--color-navy);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.underline-form .form-input,
+.underline-form .form-select {
+  background-color: transparent;
+  border: 0;
+  border-bottom: 1.5px solid rgba(6, 40, 73, 0.45);
+  border-radius: 0;
+  padding-inline: 0;
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.underline-form .form-input::placeholder {
+  color: rgba(6, 40, 73, 0.62);
+}
+
+.underline-form .form-input:focus,
+.underline-form .form-select:focus {
+  outline: none;
+  box-shadow: none;
+  border-bottom-color: var(--color-navy);
+  border-bottom-width: 2.5px;
+}
+
+.underline-form .form-select {
+  padding-right: 32px;
+  background-position: right 4px center;
+}
+
+.underline-form .form-error {
+  color: #7A1A12;
+}
+
+/* ---------- 12. Inner Page Hero Banner (With Fixed Header Offset) ---------- */
 .page-hero {
   background-color: var(--color-navy);
   color: var(--color-on-dark);
-  padding-block: clamp(2.75rem, 5vw, 4.25rem);
+  padding-top: calc(var(--header-height) + clamp(2.5rem, 4.5vw, 4rem));
+  padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
   border-bottom: 1px solid var(--color-on-dark-line);
 }
 
@@ -810,7 +1010,7 @@
   text-align: right;
 }
 
-/* ---------- 9. Pre-Footer CTA Band ---------- */
+/* ---------- 13. Inner Pre-Footer CTA Band ---------- */
 .cta-band {
   background-color: var(--color-navy);
   color: var(--color-on-dark);
@@ -844,14 +1044,7 @@
   gap: 12px;
 }
 
-@media (min-width: 540px) and (max-width: 899px) {
-  .cta-band__actions {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-}
-
-/* ---------- 10. Split Grids & Placeholders ---------- */
+/* ---------- 14. Split Grids, Articles, Slots & Legal ---------- */
 .split-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -869,28 +1062,21 @@
 }
 
 .placeholder-avatar {
-  width: 60px;
-  height: 60px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(232, 185, 74, 0.55);
-  background-color: rgba(255, 255, 255, 0.06);
+  border: 1.5px dashed rgba(212, 155, 39, 0.6);
+  background-color: var(--color-champagne);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-heading);
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--color-gold-light);
-  margin-bottom: var(--space-4);
-}
-
-.placeholder-avatar--light {
-  background-color: var(--color-champagne);
-  border-color: var(--color-gold);
   color: var(--color-navy);
+  margin-bottom: var(--space-3);
 }
 
-/* ---------- 11. Article Cards & Guide Layout ---------- */
 .article-meta {
   display: flex;
   flex-wrap: wrap;
@@ -898,7 +1084,7 @@
   gap: 10px;
   font-size: 0.8125rem;
   color: var(--color-muted);
-  margin-bottom: var(--space-3);
+  margin-bottom: var(--space-2);
 }
 
 .guide-article {
@@ -919,7 +1105,6 @@
   margin: var(--space-5) 0 var(--space-2);
 }
 
-/* ---------- 12. Slot Radio Pills (Contact PKT Slots) ---------- */
 .slot-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -966,7 +1151,6 @@
   outline-offset: 2px;
 }
 
-/* ---------- 13. Legal Prose ---------- */
 .legal-content {
   background-color: var(--color-surface);
   border: 1px solid var(--color-mist);

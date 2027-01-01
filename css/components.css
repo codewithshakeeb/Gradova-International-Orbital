@@ -110,21 +110,31 @@
   width: 100%;
 }
 
-/* ---------- Header (Strict Single-Line Desktop Nav) ---------- */
+/* ---------- Header (Transparent-to-White Lounge Lizard Sticky Pattern) ---------- */
 .site-header {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: var(--z-header);
   width: 100%;
-  background-color: var(--color-navy);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  transition: box-shadow var(--dur-base) ease, background-color var(--dur-base) ease;
+  background-color: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background-color 280ms var(--ease-out),
+              box-shadow 280ms var(--ease-out),
+              border-color 280ms var(--ease-out);
 }
 
 .site-header.is-scrolled {
-  background-color: rgba(6, 40, 73, 0.98);
-  box-shadow: 0 8px 26px rgba(4, 29, 54, 0.24);
-  backdrop-filter: blur(8px);
+  background-color: var(--color-surface);
+  border-bottom-color: var(--color-mist);
+  box-shadow: 0 8px 28px rgba(6, 40, 73, 0.08);
+}
+
+.site-header--solid {
+  background-color: var(--color-surface);
+  border-bottom-color: var(--color-mist);
+  box-shadow: 0 2px 12px rgba(6, 40, 73, 0.05);
 }
 
 .site-header__inner {
@@ -142,10 +152,16 @@
   flex-shrink: 0;
   text-decoration: none;
   color: var(--color-surface);
+  transition: color var(--dur-fast) ease;
 }
 
 .brand-link:hover {
   color: var(--color-surface);
+}
+
+.site-header.is-scrolled .brand-link,
+.site-header--solid .brand-link {
+  color: var(--color-navy);
 }
 
 .brand-emblem {
@@ -157,13 +173,27 @@
   flex-shrink: 0;
 }
 
+.brand-emblem--dark {
+  display: none;
+}
+
+.site-header.is-scrolled .brand-emblem--light,
+.site-header--solid .brand-emblem--light {
+  display: none;
+}
+
+.site-header.is-scrolled .brand-emblem--dark,
+.site-header--solid .brand-emblem--dark {
+  display: block;
+}
+
 .brand-wordmark {
   font-family: var(--font-heading);
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   font-weight: 500;
   letter-spacing: -0.015em;
   line-height: 1;
-  color: var(--color-surface);
+  color: currentColor;
   white-space: nowrap;
 }
 
@@ -197,7 +227,7 @@
   background: transparent;
   border: 0;
   font-family: var(--font-heading);
-  font-size: 0.9125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   color: var(--color-on-dark);
   white-space: nowrap;
@@ -205,11 +235,27 @@
   transition: color var(--dur-fast) ease;
 }
 
+.site-header.is-scrolled .desktop-nav__link,
+.site-header.is-scrolled .desktop-nav__trigger,
+.site-header--solid .desktop-nav__link,
+.site-header--solid .desktop-nav__trigger {
+  color: var(--color-navy);
+}
+
 .desktop-nav__link:hover,
 .desktop-nav__trigger:hover,
 .desktop-nav__link.is-active,
 .desktop-nav__trigger.is-active {
   color: var(--color-gold-light);
+}
+
+.site-header.is-scrolled .desktop-nav__link:hover,
+.site-header.is-scrolled .desktop-nav__trigger:hover,
+.site-header.is-scrolled .desktop-nav__link.is-active,
+.site-header.is-scrolled .desktop-nav__trigger.is-active,
+.site-header--solid .desktop-nav__link:hover,
+.site-header--solid .desktop-nav__trigger:hover {
+  color: var(--color-gold);
 }
 
 .desktop-nav__chevron {
@@ -308,10 +354,18 @@
   width: 48px;
   height: 48px;
   padding: 0;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: var(--radius-sm);
   color: var(--color-surface);
+  transition: all var(--dur-fast) ease;
+}
+
+.site-header.is-scrolled .mobile-menu-toggle,
+.site-header--solid .mobile-menu-toggle {
+  background: var(--color-bg);
+  border-color: var(--color-mist-dark);
+  color: var(--color-navy);
 }
 
 @media (min-width: 1024px) {
@@ -791,7 +845,7 @@
   color: var(--color-surface);
 }
 
-/* ---------- Accordion (FAQ) ---------- */
+/* ---------- Pill Accordions (Services & Parent-First FAQ) ---------- */
 .accordion {
   display: flex;
   flex-direction: column;
@@ -799,31 +853,32 @@
 }
 
 .accordion__item {
-  background-color: var(--color-surface);
+  background-color: var(--color-bg);
   border: 1px solid var(--color-mist);
-  border-radius: var(--radius-md);
+  border-radius: 16px;
   overflow: hidden;
-  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
+  transition: border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
 .accordion__item.is-open {
-  border-color: var(--color-steel);
+  background-color: var(--color-surface);
+  border-color: var(--color-mist-dark);
   box-shadow: var(--shadow-sm);
 }
 
 .accordion__trigger {
   width: 100%;
-  min-height: 58px;
+  min-height: 62px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 16px 20px;
+  padding: 18px 22px;
   background: transparent;
   border: 0;
   text-align: left;
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--color-navy);
 }
@@ -837,17 +892,15 @@
 }
 
 .accordion__item.is-open .accordion__icon {
-  transform: rotate(45deg);
+  transform: rotate(180deg);
 }
 
 .accordion__panel {
   display: none;
-  padding: 0 20px 20px;
+  padding: 0 22px 20px;
   color: var(--color-charcoal);
   font-size: 0.9875rem;
   line-height: 1.65;
-  border-top: 1px solid var(--color-mist);
-  padding-top: 14px;
 }
 
 .accordion__item.is-open .accordion__panel {
@@ -1042,13 +1095,21 @@
   height: 28px;
 }
 
-/* ---------- Footer ---------- */
+/* ---------- Footer (Midnight Navy -> #041B32 Legal Strip) ---------- */
 .site-footer {
   background-color: var(--color-navy);
   color: var(--color-on-dark);
   padding-top: clamp(3.5rem, 6vw, 5rem);
-  padding-bottom: clamp(5.5rem, 8vw, 6.25rem);
+  padding-bottom: 0;
   border-top: 1px solid var(--color-on-dark-line);
+}
+
+.footer-legal-strip {
+  margin-top: clamp(2.5rem, 4vw, 3.5rem);
+  background-color: var(--color-navy-legal);
+  border-top: 1px solid var(--color-on-dark-line);
+  padding-top: var(--space-6);
+  padding-bottom: clamp(5.25rem, 7vw, 6rem);
 }
 
 .footer-grid {

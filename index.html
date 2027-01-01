@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/images/hero-globe.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/images/hero-europe-campus.jpg" fetchpriority="high">
 
   <!-- Modular CSS -->
   <link rel="stylesheet" href="css/tokens.css">
@@ -40,7 +40,8 @@
   <header class="site-header" role="banner">
     <div class="container site-header__inner">
       <a href="index.html" class="brand-link" aria-label="Gradova International Home">
-        <img src="assets/images/emblem-light.png" alt="Gradova International emblem" class="brand-emblem" width="44" height="41">
+        <img src="assets/images/emblem-light.png" alt="Gradova International emblem" class="brand-emblem brand-emblem--light" width="44" height="41">
+        <img src="assets/images/emblem-dark-trans.png" alt="" class="brand-emblem brand-emblem--dark" width="44" height="41" aria-hidden="true">
         <span class="brand-wordmark"><strong>Gradova</strong> International</span>
       </a>
 
@@ -127,218 +128,151 @@
   </aside>
 <main id="main-content">
 
-  <!-- Section 1: Architectural Editorial Hero -->
-  <section class="gdv-hero" id="top">
+  <!-- 1. Asymmetric Full-Bleed Split Hero (#062849 + Full-Bleed Campus Photo Scrim) -->
+  <section class="ll-hero" id="top">
+    <div class="ll-hero__bg" aria-hidden="true">
+      <img src="assets/images/hero-europe-campus.jpg" alt="" width="1280" height="720" fetchpriority="high">
+    </div>
+    <div class="ll-hero__scrim" aria-hidden="true"></div>
+
     <div class="container">
-      <div class="gdv-hero__inner">
-        <div class="gdv-hero__copy hero-animate">
+      <div class="ll-hero__inner">
+        <div class="ll-hero__copy hero-animate">
           <div>
             <span class="badge badge--emerald-dark">
               <span class="status-dot" aria-hidden="true"></span>
-              Fall 2027 &amp; Spring 2028 Intakes Open
+              Fall 2027 / Spring 2028 Intakes Open
             </span>
           </div>
           <div class="gdv-hero__eyebrow">GLOBAL EDUCATION PATHWAYS</div>
           <h1 class="gdv-hero__title">Your Degree <span>Abroad</span> Starts Here</h1>
-          <p class="gdv-hero__lead">Transparent guidance for Pakistani Bachelor’s and Master’s students targeting Italy, Germany, and Turkey — from profile audit and scholarships to visa filing.</p>
+          <p class="gdv-hero__lead">Independent, transparent study-abroad advisory for Pakistani Bachelor’s and Master’s students targeting Italy, Germany, and Turkey — backed by verified 2027 financial benchmarks.</p>
           <div class="gdv-hero__actions">
             <a href="contact.html" class="btn btn--gold btn--lg">Book a Free Consultation</a>
             <a href="#destinations" class="btn btn--outline-light btn--lg">Explore Destinations</a>
           </div>
         </div>
+      </div>
 
-        <div class="gdv-hero__globe hero-animate--delay">
-          <div class="gdv-hero__globe-frame">
-            <svg viewBox="0 0 600 600" role="img" aria-label="Globe with animated routes from Pakistan to Italy, Germany and Turkey, each country filled with its flag">
-              <defs>
-                <linearGradient id="gdv-gold" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0" stop-color="#D49B27"></stop>
-                  <stop offset="0.55" stop-color="#E8B94A"></stop>
-                  <stop offset="1" stop-color="#D49B27"></stop>
-                </linearGradient>
-              </defs>
-              <path d="M8 390 A292 92 0 0 1 592 390" transform="rotate(-18 300 390)" fill="none" stroke="url(#gdv-gold)" stroke-width="2" opacity="0.6"></path>
-              <image href="assets/images/hero-globe.png" x="0" y="0" width="600" height="600"></image>
-              <path d="M528.7 316.4 L527.9 313.8 L526.7 311.1 L525.0 308.1 L522.8 304.8 L519.9 301.2 L516.3 297.3 L511.9 293.1 L506.6 288.5 L500.3 283.5 L492.8 278.1 L484.2 272.3 L474.2 265.9 L462.7 259.1 L449.5 251.7 L434.5 243.9 L417.3 235.6 L397.9 227.0 L376.0 218.5 L351.9 210.7 L326.2 204.4 L300.4 200.1 L275.8 198.0 L253.6 197.7 L234.1 198.5" fill="none" stroke="#D49B27" stroke-width="7" opacity="0.28" stroke-linecap="round"></path>
-              <path class="gdv-flow" d="M528.7 316.4 L527.9 313.8 L526.7 311.1 L525.0 308.1 L522.8 304.8 L519.9 301.2 L516.3 297.3 L511.9 293.1 L506.6 288.5 L500.3 283.5 L492.8 278.1 L484.2 272.3 L474.2 265.9 L462.7 259.1 L449.5 251.7 L434.5 243.9 L417.3 235.6 L397.9 227.0 L376.0 218.5 L351.9 210.7 L326.2 204.4 L300.4 200.1 L275.8 198.0 L253.6 197.7 L234.1 198.5" fill="none" stroke="#E8B94A" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round"></path>
-              <path d="M528.7 316.4 L526.9 317.0 L524.8 317.7 L522.3 318.4 L519.4 319.2 L516.0 319.9 L512.0 320.7 L507.4 321.6 L502.1 322.5 L496.0 323.4 L489.1 324.4 L481.3 325.4 L472.4 326.5 L462.4 327.6 L451.1 328.8 L438.5 330.1 L424.1 331.6 L407.9 333.1 L389.5 334.8 L368.4 336.6 L344.0 338.3 L316.2 339.5 L286.3 338.8 L258.8 336.1 L235.5 333.0" fill="none" stroke="#D49B27" stroke-width="7" opacity="0.28" stroke-linecap="round"></path>
-              <path class="gdv-flow" d="M528.7 316.4 L526.9 317.0 L524.8 317.7 L522.3 318.4 L519.4 319.2 L516.0 319.9 L512.0 320.7 L507.4 321.6 L502.1 322.5 L496.0 323.4 L489.1 324.4 L481.3 325.4 L472.4 326.5 L462.4 327.6 L451.1 328.8 L438.5 330.1 L424.1 331.6 L407.9 333.1 L389.5 334.8 L368.4 336.6 L344.0 338.3 L316.2 339.5 L286.3 338.8 L258.8 336.1 L235.5 333.0" fill="none" stroke="#E8B94A" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round"></path>
-              <path d="M528.7 316.4 L528.3 316.6 L527.8 316.8 L527.1 317.0 L526.3 317.3 L525.3 317.5 L524.1 317.7 L522.6 317.9 L520.8 318.1 L518.8 318.3 L516.5 318.5 L513.9 318.6 L511.1 318.8 L507.9 318.9 L504.4 319.1 L500.6 319.2 L496.5 319.3 L492.1 319.4 L487.5 319.5 L482.5 319.6 L477.4 319.7 L471.9 319.8 L466.2 319.8 L460.3 319.9 L454.2 320.0" fill="none" stroke="#D49B27" stroke-width="7" opacity="0.28" stroke-linecap="round"></path>
-              <path class="gdv-flow" d="M528.7 316.4 L528.3 316.6 L527.8 316.8 L527.1 317.0 L526.3 317.3 L525.3 317.5 L524.1 317.7 L522.6 317.9 L520.8 318.1 L518.8 318.3 L516.5 318.5 L513.9 318.6 L511.1 318.8 L507.9 318.9 L504.4 319.1 L500.6 319.2 L496.5 319.3 L492.1 319.4 L487.5 319.5 L482.5 319.6 L477.4 319.7 L471.9 319.8 L466.2 319.8 L460.3 319.9 L454.2 320.0" fill="none" stroke="#E8B94A" stroke-width="2.2" stroke-dasharray="8 6" stroke-linecap="round"></path>
-              <text x="213" y="197" text-anchor="middle" dominant-baseline="central" font-family="League Spartan, sans-serif" font-size="9.5" font-weight="800" fill="#FFFFFF" stroke="#062849" stroke-width="3" stroke-linejoin="round" paint-order="stroke">STUDY IN</text>
-              <text x="213" y="210" text-anchor="middle" dominant-baseline="central" font-family="League Spartan, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" stroke="#062849" stroke-width="3" stroke-linejoin="round" paint-order="stroke">GERMANY</text>
-              <text x="209" y="304" transform="rotate(58 209 304)" text-anchor="middle" dominant-baseline="central" font-family="League Spartan, sans-serif" font-size="11" font-weight="800" fill="#FFFFFF" stroke="#062849" stroke-width="3" stroke-linejoin="round" paint-order="stroke">STUDY IN ITALY</text>
-              <text x="424" y="328" text-anchor="middle" dominant-baseline="central" font-family="League Spartan, sans-serif" font-size="11.5" font-weight="800" fill="#FFFFFF" stroke="#062849" stroke-width="3" stroke-linejoin="round" paint-order="stroke">STUDY IN</text>
-              <text x="424" y="345" text-anchor="middle" dominant-baseline="central" font-family="League Spartan, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF" stroke="#062849" stroke-width="3" stroke-linejoin="round" paint-order="stroke">TURKEY</text>
-              <circle class="gdv-pulse" cx="530" cy="313" r="6" fill="none" stroke="#E8B94A" stroke-width="1.5"></circle>
-              <line x1="530" y1="313" x2="524" y2="272" stroke="#D49B27" stroke-width="1.5"></line>
-              <circle cx="530" cy="313" r="4" fill="#FFFFFF" stroke="#062849" stroke-width="1.5"></circle>
-              <rect x="470" y="232" width="112" height="40" rx="20" fill="#062849" stroke="#D49B27" stroke-width="1.5"></rect>
-              <text x="526" y="257" text-anchor="middle" font-family="League Spartan, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">Pakistan</text>
-              <path d="M592 390 A292 92 0 0 1 8 390" transform="rotate(-18 300 390)" fill="none" stroke="url(#gdv-gold)" stroke-width="4" stroke-linecap="round"></path>
-              <path transform="translate(564 345) rotate(40) scale(1.7)" fill="#F4F7FC" stroke="#D49B27" stroke-width="1" d="M0-14c1.6 0 2.4 2 2.4 4v6l11 7v3l-11-3.5v6l3.5 2.6V14L0 12.6-5.9 14v-2.9l3.5-2.6v-6L-13.4 6V3l11-7v-6c0-2 .8-4 2.4-4z"></path>
-            </svg>
+      <div class="gdv-hero__steps hero-animate">
+        <div class="gdv-step"><div class="gdv-step__num">01</div><div><div class="gdv-step__title">Free Consultation</div><div class="gdv-step__desc">Honest profile &amp; budget audit</div></div></div>
+        <div class="gdv-step"><div class="gdv-step__num">02</div><div><div class="gdv-step__title">University Admission</div><div class="gdv-step__desc">Shortlist and apply directly</div></div></div>
+        <div class="gdv-step"><div class="gdv-step__num">03</div><div><div class="gdv-step__title">Scholarships</div><div class="gdv-step__desc">DSU, DAAD &amp; YTB funding guidance</div></div></div>
+        <div class="gdv-step"><div class="gdv-step__num">04</div><div><div class="gdv-step__title">Visa Guidance</div><div class="gdv-step__desc">Embassy file &amp; departure prep</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Official 2027 Financial Anchors (#FFFFFF Pure White — Open 35/65 Split) -->
+  <section class="section section--white" style="border-top:0;">
+    <div class="container">
+      <div class="perf-split">
+        <div class="slide-in-left">
+          <span class="eyebrow">2027 Verified Anchors</span>
+          <h2>Real Official Numbers Before You Commit</h2>
+          <p class="section-subtitle mt-4">Every destination has mandatory financial proof, tuition, and scholarship thresholds. We start with verified figures so families budget accurately from day one.</p>
+          <a href="eligibility-calculator.html" class="btn btn--gold mt-6">Check Your Budget Fit</a>
+        </div>
+        <div class="perf-grid stagger-grid">
+          <div class="perf-stat">
+            <div class="perf-stat__num" data-count-to="7171.11" data-prefix="€" data-decimals="2">€7,171.11</div>
+            <div class="perf-stat__label">Italy DSU Regional Scholarship cash floor per year, plus meals and housing benefits.</div>
+            <span class="perf-stat__tag">Italy · Regional Aid</span>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat__num" data-count-to="10179.85" data-prefix="€" data-decimals="2">€10,179.85</div>
+            <div class="perf-stat__label">Italy Islamabad Embassy financial proof benchmark for student visa planning.</div>
+            <span class="perf-stat__tag">Italy · Consular Proof</span>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat__num" data-count-to="11904" data-prefix="€">€11,904</div>
+            <div class="perf-stat__label">Germany 2027 Blocked Account (€992/mo) held in your own name at tuition-free public unis.</div>
+            <span class="perf-stat__tag">Germany · Blocked Account</span>
+          </div>
+          <div class="perf-stat">
+            <div class="perf-stat__num">$1.8k–$12k</div>
+            <div class="perf-stat__label">Turkey English-taught private tuition per year after waivers — alongside funded YTB.</div>
+            <span class="perf-stat__tag">Turkey · Dual Track</span>
           </div>
         </div>
       </div>
-
-      <!-- 4-Step Hero Bar -->
-      <div class="gdv-hero__steps hero-animate">
-        <div class="gdv-step">
-          <div class="gdv-step__num">01</div>
-          <div><div class="gdv-step__title">Free Consultation</div><div class="gdv-step__desc">Honest profile &amp; budget audit</div></div>
-        </div>
-        <div class="gdv-step">
-          <div class="gdv-step__num">02</div>
-          <div><div class="gdv-step__title">University Admission</div><div class="gdv-step__desc">Shortlist and apply directly</div></div>
-        </div>
-        <div class="gdv-step">
-          <div class="gdv-step__num">03</div>
-          <div><div class="gdv-step__title">Scholarships</div><div class="gdv-step__desc">DSU, DAAD &amp; YTB funding guidance</div></div>
-        </div>
-        <div class="gdv-step">
-          <div class="gdv-step__num">04</div>
-          <div><div class="gdv-step__title">Visa Guidance</div><div class="gdv-step__desc">Embassy file &amp; departure prep</div></div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <!-- Section 2: Official 2027 Financial Anchors Strip -->
-  <section class="anchors-strip" aria-label="Official 2027 financial benchmarks">
-    <div class="container">
-      <div class="anchors-grid reveal-fade">
-        <div class="anchor-item">
-          <div class="anchor-item__value" data-count-to="7171.11" data-prefix="€" data-suffix=" / yr" data-decimals="2">€7,171.11 / yr</div>
-          <div class="anchor-item__label">Italy DSU Regional Scholarship cash floor (+ meals/housing)</div>
-          <span class="anchor-item__tag">Italy · 2027 Anchor</span>
-        </div>
-        <div class="anchor-item">
-          <div class="anchor-item__value" data-count-to="10179.85" data-prefix="€" data-decimals="2">€10,179.85</div>
-          <div class="anchor-item__label">Italy Islamabad Embassy financial proof benchmark</div>
-          <span class="anchor-item__tag">Italy · Visa Proof</span>
-        </div>
-        <div class="anchor-item">
-          <div class="anchor-item__value" data-count-to="11904" data-prefix="€" data-suffix=" / yr">€11,904 / yr</div>
-          <div class="anchor-item__label">Germany 2027 Blocked Account (€992/mo) for tuition-free public unis</div>
-          <span class="anchor-item__tag">Germany · Blocked Account</span>
-        </div>
-        <div class="anchor-item">
-          <div class="anchor-item__value">$1,800 – $12,000</div>
-          <div class="anchor-item__label">Turkey English-taught private tuition/yr (plus funded YTB Scholarships)</div>
-          <span class="anchor-item__tag">Turkey · Dual Track</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Image-Backed Study Destinations -->
-  <section class="section section--porcelain" id="destinations">
+  <!-- 3. Destinations Showcase (#062849 Midnight Navy Full-Bleed) -->
+  <section class="section section--navy" id="destinations">
     <div class="container">
       <div class="section-header__row reveal-up">
         <div class="section-header">
-          <span class="eyebrow">Three High-Value Corridors</span>
+          <span class="eyebrow eyebrow--gold">Three High-Value Corridors</span>
           <h2>Compare Italy, Germany &amp; Turkey Side by Side</h2>
-          <p class="section-subtitle">Most consultancies push one country. Gradova compares real tuition, bank proof, and intake timelines so Pakistani families choose the strongest fit.</p>
+          <p class="section-subtitle">Most consultancies push one country. Gradova compares tuition, bank proof, and intake timelines so you choose the strongest fit.</p>
         </div>
-        <a href="eligibility-calculator.html" class="btn btn--outline">Run Full Eligibility Tool &rarr;</a>
+        <a href="eligibility-calculator.html" class="btn btn--outline-light">Open Eligibility Tool &rarr;</a>
       </div>
 
       <div class="grid grid-3 stagger-grid">
-        <!-- Italy Card -->
-        <article class="card card--media">
+        <article class="card card--media" style="border-color:rgba(255,255,255,0.12);">
           <div class="media-frame media-frame--16-10">
-            <img src="assets/images/dest-italy.jpg" alt="Sunlit Italian university terracotta arches and stone courtyard" width="1280" height="720" loading="lazy">
+            <img src="assets/images/dest-italy.jpg" alt="Sunlit Italian university terracotta arches and courtyard" width="1280" height="720" loading="lazy">
           </div>
           <div class="card--media__body">
-            <div class="dest-card__head">
-              <span class="badge badge--steel">Europe · Public Unis</span>
-              <span class="badge badge--emerald">DSU Scholarship</span>
-            </div>
+            <div class="dest-card__head"><span class="badge badge--steel">Europe · Public Unis</span><span class="badge badge--emerald">DSU</span></div>
             <h3 class="dest-card__title">Study in Italy</h3>
-            <p class="dest-card__subtitle">High-ranked public universities with need-based ISEE Parificato tuition waivers and DSU regional stipends.</p>
+            <p class="dest-card__subtitle">Public universities with ISEE Parificato fee waivers and DSU regional stipends.</p>
             <div class="dest-stats">
               <div class="dest-stats__row"><span class="dest-stats__key">Tuition / Yr</span><span class="dest-stats__val">€156 – €3,500</span></div>
-              <div class="dest-stats__row"><span class="dest-stats__key">Mandatory Proof</span><span class="dest-stats__val">€10,179.85</span></div>
-              <div class="dest-stats__row"><span class="dest-stats__key">Next 2027 Intake</span><span class="dest-stats__val">Fall 2027</span></div>
+              <div class="dest-stats__row"><span class="dest-stats__key">Bank Proof</span><span class="dest-stats__val">€10,179.85</span></div>
+              <div class="dest-stats__row"><span class="dest-stats__key">Next Intake</span><span class="dest-stats__val">Fall 2027</span></div>
             </div>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Polimi, Sapienza, Bologna, Padua &amp; Polito guidance</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>DSU (€7,171.11 floor) &amp; ISEE Parificato checklist</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>12-year Bachelor’s (TOLC) &amp; 16-year Master’s tracks</span></li>
-            </ul>
-            <div class="card__footer">
-              <a href="study-in-italy.html" class="card__link">Explore Italy &rarr;</a>
-            </div>
+            <div class="card__footer"><a href="study-in-italy.html" class="btn btn--gold btn--sm btn--block">Explore Italy</a></div>
           </div>
         </article>
 
-        <!-- Germany Card -->
-        <article class="card card--media">
+        <article class="card card--media" style="border-color:rgba(255,255,255,0.12);">
           <div class="media-frame media-frame--16-10">
-            <img src="assets/images/dest-germany.jpg" alt="Modern German public university glass and limestone library campus" width="1280" height="720" loading="lazy">
+            <img src="assets/images/dest-germany.jpg" alt="Modern German public university glass and limestone library" width="1280" height="720" loading="lazy">
           </div>
           <div class="card--media__body">
-            <div class="dest-card__head">
-              <span class="badge badge--steel">Europe · Tuition-Free</span>
-              <span class="badge badge--gold">DAAD Eligible</span>
-            </div>
+            <div class="dest-card__head"><span class="badge badge--steel">Europe · Tuition-Free</span><span class="badge badge--gold">DAAD</span></div>
             <h3 class="dest-card__title">Study in Germany</h3>
-            <p class="dest-card__subtitle">World-leading engineering, CS, and research degrees at tuition-free public universities with semester fees only.</p>
+            <p class="dest-card__subtitle">Engineering, CS, and research degrees at tuition-free public universities.</p>
             <div class="dest-stats">
-              <div class="dest-stats__row"><span class="dest-stats__key">Tuition / Yr</span><span class="dest-stats__val">€0 (Sem. Fee Only)</span></div>
-              <div class="dest-stats__row"><span class="dest-stats__key">Blocked Account</span><span class="dest-stats__val">€11,904 / yr</span></div>
-              <div class="dest-stats__row"><span class="dest-stats__key">Next 2027 Intake</span><span class="dest-stats__val">Fall 2027</span></div>
+              <div class="dest-stats__row"><span class="dest-stats__key">Tuition / Yr</span><span class="dest-stats__val">€0 (Sem. Fee)</span></div>
+              <div class="dest-stats__row"><span class="dest-stats__key">Blocked Acct</span><span class="dest-stats__val">€11,904 / yr</span></div>
+              <div class="dest-stats__row"><span class="dest-stats__key">Next Intake</span><span class="dest-stats__val">Fall 2027</span></div>
             </div>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>uni-assist, VPD &amp; Anabin eligibility verification</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Transparent €992/mo Blocked Account breakdown</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>English-taught Master’s &amp; Studienkolleg planning</span></li>
-            </ul>
-            <div class="card__footer">
-              <a href="study-in-germany.html" class="card__link">Explore Germany &rarr;</a>
-            </div>
+            <div class="card__footer"><a href="study-in-germany.html" class="btn btn--gold btn--sm btn--block">Explore Germany</a></div>
           </div>
         </article>
 
-        <!-- Turkey Card -->
-        <article class="card card--media">
+        <article class="card card--media" style="border-color:rgba(255,255,255,0.12);">
           <div class="media-frame media-frame--16-10">
-            <img src="assets/images/dest-turkey.jpg" alt="Scenic Istanbul university stone terrace overlooking the Bosphorus strait" width="1280" height="720" loading="lazy">
+            <img src="assets/images/dest-turkey.jpg" alt="Istanbul university terrace overlooking the Bosphorus" width="1280" height="720" loading="lazy">
           </div>
           <div class="card--media__body">
-            <div class="dest-card__head">
-              <span class="badge badge--steel">Eurasia · Dual Track</span>
-              <span class="badge badge--emerald">Fast Offers</span>
-            </div>
+            <div class="dest-card__head"><span class="badge badge--steel">Eurasia · Dual Track</span><span class="badge badge--emerald">Fast Offers</span></div>
             <h3 class="dest-card__title">Study in Turkey</h3>
-            <p class="dest-card__subtitle">Choose between fully funded Türkiye Scholarships (YTB) or English-taught private universities with 25%–75% waivers.</p>
+            <p class="dest-card__subtitle">Fully funded YTB Scholarships or private English-taught degrees with waivers.</p>
             <div class="dest-stats">
-              <div class="dest-stats__row"><span class="dest-stats__key">Private Tuition / Yr</span><span class="dest-stats__val">$1,800 – $12,000</span></div>
-              <div class="dest-stats__row"><span class="dest-stats__key">YTB Public Track</span><span class="dest-stats__val">Fully Funded</span></div>
-              <div class="dest-stats__row"><span class="dest-stats__key">Next 2027 Intake</span><span class="dest-stats__val">Fall 2027 / Spring 2028</span></div>
+              <div class="dest-stats__row"><span class="dest-stats__key">Private / Yr</span><span class="dest-stats__val">$1,800 – $12,000</span></div>
+              <div class="dest-stats__row"><span class="dest-stats__key">YTB Track</span><span class="dest-stats__val">Fully Funded</span></div>
+              <div class="dest-stats__row"><span class="dest-stats__key">Next Intake</span><span class="dest-stats__val">Fall 2027 / Spr 2028</span></div>
             </div>
-            <ul class="check-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>3–5 day conditional offers at foundation universities</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>No mandatory IELTS options via internal test</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span>Separate honest guidance for competitive YTB</span></li>
-            </ul>
-            <div class="card__footer">
-              <a href="study-in-turkey.html" class="card__link">Explore Turkey &rarr;</a>
-            </div>
+            <div class="card__footer"><a href="study-in-turkey.html" class="btn btn--gold btn--sm btn--block">Explore Turkey</a></div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- Section 4: Asymmetric 60-Second Eligibility & Budget Matcher -->
-  <section class="section section--champagne" id="quick-matcher">
+  <!-- 4. 60-Second Eligibility & Cost Matcher (#F8FAFC Off-White Porcelain) -->
+  <section class="section section--porcelain" id="quick-matcher">
     <div class="container">
       <div class="section-header reveal-up">
         <span class="eyebrow">60-Second Matcher</span>
         <h2>Find Your Realistic Country Fit &amp; 2027 Budget</h2>
-        <p class="section-subtitle">Adjust your degree level, grades, English test, and annual PKR budget on the left to compare Italy, Germany, and Turkey instantly.</p>
+        <p class="section-subtitle">Select your academic profile and PKR budget to see instant ranked recommendations across Italy, Germany, and Turkey.</p>
       </div>
 
       <div class="matcher-split">
@@ -393,131 +327,148 @@
     </div>
   </section>
 
-  <!-- Section 5: Editorial Sticky-Left Services Split (Breaks 3×2 Monotony) -->
+  <!-- 5. Six Core Services (#FFFFFF Pure White — Sticky Left Rail + Pill Accordion) -->
   <section class="section section--white">
     <div class="container">
       <div class="services-editorial">
         <div class="services-editorial__intro slide-in-left">
-          <span class="eyebrow">What We Handle</span>
-          <h2>Six Structured Services, Clear Scope</h2>
-          <p class="section-subtitle mt-4">Every engagement follows a written milestone agreement so students and parents always know what is being submitted, where it goes, and which fees are paid directly.</p>
-          <div class="media-frame media-frame--4-3 mt-6">
-            <img src="assets/images/editorial-advising.jpg" alt="Sunlit European consultation desk with academic folders and brass lamp" width="1200" height="900" loading="lazy">
-          </div>
-          <a href="services.html" class="btn btn--navy mt-6">View All Services &amp; Fee Rules &rarr;</a>
+          <span class="eyebrow">Solutions &amp; Scope</span>
+          <h2>Six Structured Services, Clear Accountability</h2>
+          <p class="section-subtitle mt-4">Every engagement runs under a written scope of work with shared portal access and zero hidden third-party markups.</p>
+          <a href="services.html" class="btn btn--gold mt-6">View Full Service Scope</a>
         </div>
 
-        <div class="services-list-grid stagger-grid">
-          <article class="service-item">
-            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg></div>
-            <h3>University Shortlisting</h3>
-            <p>Balanced list of ambitious, realistic, and safe programs matched to your exact CGPA, subjects, English score, and PKR budget.</p>
-            <div class="card__footer"><a href="services.html#shortlisting" class="card__link">Learn more &rarr;</a></div>
-          </article>
-          <article class="service-item">
-            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 3l9 4.5-9 4.5-9-4.5L12 3z"/><path d="M5 10.5V16c0 1.5 3.1 3 7 3s7-1.5 7-3v-5.5"/></svg></div>
-            <h3>Bachelor’s &amp; Master’s Admissions</h3>
-            <p>Direct portal filing, Europass CV structuring, SOP editing, and official university communication tracking across all three countries.</p>
-            <div class="card__footer"><a href="services.html#admissions" class="card__link">Learn more &rarr;</a></div>
-          </article>
-          <article class="service-item">
-            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87L18.18 21 12 17.77 5.82 21 7 14.14l-5-4.87 7.1-1.01L12 2z"/></svg></div>
-            <h3>Scholarship Assistance</h3>
-            <p>Step-by-step guidance for Italy DSU &amp; ISEE Parificato, German DAAD opportunities, Türkiye Scholarships (YTB), and private waivers.</p>
-            <div class="card__footer"><a href="services.html#scholarships" class="card__link">Learn more &rarr;</a></div>
-          </article>
-          <article class="service-item">
-            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg></div>
-            <h3>Document &amp; Apostille Prep</h3>
-            <p>Exact checklists for HEC, IBCC, MOFA attestation, Hague Apostille, translations, and CIMEA/DOV equivalence timelines.</p>
-            <div class="card__footer"><a href="services.html#documentation" class="card__link">Learn more &rarr;</a></div>
-          </article>
-          <article class="service-item">
-            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16h6"/></svg></div>
-            <h3>Student Visa Guidance</h3>
-            <p>Embassy file assembly, Blocked Account or financial proof verification, appointment strategy, and realistic mock interview prep.</p>
-            <div class="card__footer"><a href="services.html#visa" class="card__link">Learn more &rarr;</a></div>
-          </article>
-          <article class="service-item">
-            <div class="card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></div>
-            <h3>Pre-Departure Briefing</h3>
-            <p>Accommodation options, student health insurance, residence-permit registration checklists, and first-month budgeting notes.</p>
-            <div class="card__footer"><a href="services.html#pre-departure" class="card__link">Learn more &rarr;</a></div>
-          </article>
+        <div class="accordion reveal-up">
+          
+            <div class="accordion__item is-open">
+              <button type="button" class="accordion__trigger" aria-expanded="true">
+                <span><strong style="color:var(--color-gold);margin-right:10px;">01</strong>University Shortlisting</span>
+                <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel">
+                <p>Balanced list of ambitious, realistic, and safe programs matched to your exact CGPA, subject credits (ECTS), English score, and annual PKR budget.</p>
+                <a href="services.html#shortlisting" class="card__link" style="margin-top:8px;">Read detailed scope &rarr;</a>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" aria-expanded="false">
+                <span><strong style="color:var(--color-gold);margin-right:10px;">02</strong>Bachelor’s & Master’s Admissions</span>
+                <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel">
+                <p>Direct portal filing, Europass CV structuring, SOP editorial review, and transparent university communication tracking across Italy, Germany, and Turkey.</p>
+                <a href="services.html#admissions" class="card__link" style="margin-top:8px;">Read detailed scope &rarr;</a>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" aria-expanded="false">
+                <span><strong style="color:var(--color-gold);margin-right:10px;">03</strong>Scholarship Assistance</span>
+                <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel">
+                <p>Step-by-step document sequencing for Italy DSU & ISEE Parificato, German DAAD opportunities, Türkiye Scholarships (YTB), and private waivers.</p>
+                <a href="services.html#scholarships" class="card__link" style="margin-top:8px;">Read detailed scope &rarr;</a>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" aria-expanded="false">
+                <span><strong style="color:var(--color-gold);margin-right:10px;">04</strong>Document & Apostille Prep</span>
+                <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel">
+                <p>Exact checklists for HEC, IBCC, MOFA attestation, Hague Apostille, certified translations, and CIMEA / DOV / uni-assist VPD equivalence.</p>
+                <a href="services.html#documentation" class="card__link" style="margin-top:8px;">Read detailed scope &rarr;</a>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" aria-expanded="false">
+                <span><strong style="color:var(--color-gold);margin-right:10px;">05</strong>Student Visa Guidance</span>
+                <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel">
+                <p>Embassy file auditing, Blocked Account or seasoned financial proof verification, appointment planning, and realistic mock visa interview preparation.</p>
+                <a href="services.html#visa" class="card__link" style="margin-top:8px;">Read detailed scope &rarr;</a>
+              </div>
+            </div>
+            <div class="accordion__item">
+              <button type="button" class="accordion__trigger" aria-expanded="false">
+                <span><strong style="color:var(--color-gold);margin-right:10px;">06</strong>Pre-Departure Briefing</span>
+                <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="accordion__panel">
+                <p>Practical orientation covering student housing options, mandatory health insurance, residence-permit registration, and first-month budgeting notes.</p>
+                <a href="services.html#pre-departure" class="card__link" style="margin-top:8px;">Read detailed scope &rarr;</a>
+              </div>
+            </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 6: 7-Step Student Journey Roadmap (Logical Sequence + Precision Line) -->
-  <section class="section section--porcelain">
+  <!-- 6. High-Impact Education Gold Accent Band: Why Gradova (#D49B27 Full-Bleed) -->
+  <section class="band-gold">
+    <div class="container gold-split">
+      <div class="slide-in-left">
+        <span class="eyebrow eyebrow--navy">Why Gradova</span>
+        <h2 style="font-size:clamp(2.1rem,3.6vw,3.15rem);line-height:1.08;">Clarity Over Hype for Pakistani Families</h2>
+        <p class="section-subtitle mt-4" style="font-size:1.08rem;max-width:46ch;">We never sell “100% visa guarantees” or hide university fees behind opaque bundles. You see every official receipt, portal login, and financial benchmark before deciding.</p>
+        <a href="about.html" class="btn btn--navy-inverted btn--lg mt-6">Our Ethical Manifesto</a>
+      </div>
+      <div class="gold-pillars stagger-grid">
+        <div class="gold-pillar">
+          <h3>Multi-Country Objectivity</h3>
+          <p>We compare Italy, Germany, and Turkey side by side — recommending the option that genuinely matches your CGPA and budget.</p>
+        </div>
+        <div class="gold-pillar">
+          <h3>Zero-Forgery Pledge</h3>
+          <p>Authentic HEC, IBCC, MOFA, and Apostille documents only. We never touch fake bank statements or altered records.</p>
+        </div>
+        <div class="gold-pillar">
+          <h3>Direct Portal Ownership</h3>
+          <p>Students hold shared visibility into university portals, uni-assist filings, and official scholarship submissions.</p>
+        </div>
+        <div class="gold-pillar">
+          <h3>Parent-Ready Budgeting</h3>
+          <p>Clear 3-bucket fee separation keeps Gradova’s service invoice strictly separate from university and blocked account funds.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. 7-Step Student Journey Roadmap (#0A355F Lifted Navy, Zero Gap Under Gold) -->
+  <section class="band-lifted-navy">
     <div class="container">
       <div class="section-header__row reveal-up">
         <div class="section-header">
-          <span class="eyebrow">9-Month Roadmap</span>
+          <span class="eyebrow eyebrow--gold">9-Month Roadmap</span>
           <h2>Your 7-Step Journey from Pakistan to Campus</h2>
           <p class="section-subtitle">Clear milestones with explicit decision ownership — so you always know what Gradova handles versus what universities and embassies decide.</p>
         </div>
-        <a href="process.html" class="btn btn--outline">View Full Checklist &rarr;</a>
+        <a href="process.html" class="btn btn--outline-light">View Full Checklist &rarr;</a>
       </div>
 
       <div class="timeline-track reveal-fade">
         <div class="timeline-line" aria-hidden="true"><div class="timeline-line__fill"></div></div>
         <div class="timeline-grid">
-          <div class="timeline-step">
-            <div class="timeline-step__node">01</div>
-            <div class="timeline-step__phase">M−9 · Gradova</div>
-            <div class="timeline-step__title">Profile Audit</div>
-            <p class="timeline-step__desc">Check 12/14/16-yr credits, CGPA, and English gaps.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="timeline-step__node">02</div>
-            <div class="timeline-step__phase">M−7 · Joint</div>
-            <div class="timeline-step__title">Budget &amp; Fit</div>
-            <p class="timeline-step__desc">Align PKR funds with bank proof rules.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="timeline-step__node">03</div>
-            <div class="timeline-step__phase">M−6 · Gradova</div>
-            <div class="timeline-step__title">Smart Shortlist</div>
-            <p class="timeline-step__desc">Ambitious, realistic &amp; safe university picks.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="timeline-step__node">04</div>
-            <div class="timeline-step__phase">M−5 · Student</div>
-            <div class="timeline-step__title">Attestations</div>
-            <p class="timeline-step__desc">HEC, IBCC, MOFA, Apostille, SOP &amp; LORs.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="timeline-step__node">05</div>
-            <div class="timeline-step__phase">M−4 · University</div>
-            <div class="timeline-step__title">Portal Filing</div>
-            <p class="timeline-step__desc">Direct official submission &amp; offer tracking.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="timeline-step__node">06</div>
-            <div class="timeline-step__phase">M−2 · Embassy</div>
-            <div class="timeline-step__title">Visa &amp; Funding</div>
-            <p class="timeline-step__desc">DSU/DAAD filing, blocked account &amp; interview.</p>
-          </div>
-          <div class="timeline-step">
-            <div class="timeline-step__node">07</div>
-            <div class="timeline-step__phase">M−1 · Depart</div>
-            <div class="timeline-step__title">Pre-Departure</div>
-            <p class="timeline-step__desc">Housing, insurance &amp; arrival registration.</p>
-          </div>
+          <div class="timeline-step"><div class="timeline-step__node">01</div><div class="timeline-step__phase">M−9 · Gradova</div><div class="timeline-step__title">Profile Audit</div><p class="timeline-step__desc">Check 12/14/16-yr credits, CGPA, and English gaps.</p></div>
+          <div class="timeline-step"><div class="timeline-step__node">02</div><div class="timeline-step__phase">M−7 · Joint</div><div class="timeline-step__title">Budget &amp; Fit</div><p class="timeline-step__desc">Align PKR funds with bank proof rules.</p></div>
+          <div class="timeline-step"><div class="timeline-step__node">03</div><div class="timeline-step__phase">M−6 · Gradova</div><div class="timeline-step__title">Smart Shortlist</div><p class="timeline-step__desc">Ambitious, realistic &amp; safe university picks.</p></div>
+          <div class="timeline-step"><div class="timeline-step__node">04</div><div class="timeline-step__phase">M−5 · Student</div><div class="timeline-step__title">Attestations</div><p class="timeline-step__desc">HEC, IBCC, MOFA, Apostille, SOP &amp; LORs.</p></div>
+          <div class="timeline-step"><div class="timeline-step__node">05</div><div class="timeline-step__phase">M−4 · University</div><div class="timeline-step__title">Portal Filing</div><p class="timeline-step__desc">Direct official submission &amp; offer tracking.</p></div>
+          <div class="timeline-step"><div class="timeline-step__node">06</div><div class="timeline-step__phase">M−2 · Embassy</div><div class="timeline-step__title">Visa &amp; Funding</div><p class="timeline-step__desc">DSU/DAAD filing, blocked account &amp; interview.</p></div>
+          <div class="timeline-step"><div class="timeline-step__node">07</div><div class="timeline-step__phase">M−1 · Depart</div><div class="timeline-step__title">Pre-Departure</div><p class="timeline-step__desc">Housing, insurance &amp; arrival registration.</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 7: Anti-Scam Transparency (DIY vs Managed + 3-Bucket Fee Rules) -->
+  <!-- 8. DIY vs. Managed Filing & 3-Bucket Fee Transparency (#FBF8F1 Champagne Tint) -->
   <section class="section section--champagne">
     <div class="container">
       <div class="section-header reveal-up">
-        <span class="eyebrow">Anti-Scam Transparency</span>
-        <h2>DIY vs. Managed Filing &amp; 3-Bucket Fee Separation</h2>
-        <p class="section-subtitle">You can apply independently using our free guides — or hire Gradova with strict written fee separation and zero hidden markups.</p>
+        <span class="eyebrow">Fee Transparency</span>
+        <h2>DIY vs. Managed Filing &amp; 3-Bucket Separation</h2>
+        <p class="section-subtitle">Apply independently using our free guides — or work with Gradova under strict written fee separation.</p>
       </div>
 
       <div class="table-wrap reveal-up mb-8">
@@ -530,109 +481,84 @@
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td><strong>University Shortlisting</strong></td>
-              <td>Manual research across dozens of portals &amp; credit rules</td>
-              <td>Curated Ambitious / Realistic / Safe list matched to your CGPA</td>
-            </tr>
-            <tr>
-              <td><strong>SOP, CV &amp; LOR Review</strong></td>
-              <td>Self-drafted using public templates</td>
-              <td>Line-by-line editorial review tailored to program requirements</td>
-            </tr>
-            <tr>
-              <td><strong>Official Portal Submission</strong></td>
-              <td>Student manages deadlines &amp; uni-assist/CIMEA queries</td>
-              <td>Checked before submission with shared portal login transparency</td>
-            </tr>
-            <tr>
-              <td><strong>Visa &amp; Financial Proof</strong></td>
-              <td>Self-compiled embassy checklist</td>
-              <td>Document audit, seasoned funds check &amp; mock visa interview</td>
-            </tr>
-            <tr>
-              <td><strong>Fee Structure</strong></td>
-              <td>Official third-party fees only</td>
-              <td>Written invoice for service fee + student pays all third-party fees directly</td>
-            </tr>
+            <tr><td><strong>University Shortlisting</strong></td><td>Manual research across dozens of portals &amp; credit rules</td><td>Curated Ambitious / Realistic / Safe list matched to your CGPA</td></tr>
+            <tr><td><strong>SOP, CV &amp; LOR Review</strong></td><td>Self-drafted using public templates</td><td>Line-by-line editorial review tailored to program requirements</td></tr>
+            <tr><td><strong>Official Portal Submission</strong></td><td>Student manages deadlines &amp; uni-assist/CIMEA queries</td><td>Checked before submission with shared portal login transparency</td></tr>
+            <tr><td><strong>Visa &amp; Financial Proof</strong></td><td>Self-compiled embassy checklist</td><td>Document audit, seasoned funds check &amp; mock visa interview</td></tr>
+            <tr><td><strong>Fee Structure</strong></td><td>Official third-party fees only</td><td>Written invoice for service fee + student pays third parties directly</td></tr>
           </tbody>
         </table>
       </div>
 
       <div class="grid grid-3 stagger-grid">
-        <div class="card card--flat">
-          <div class="bucket-num">01</div>
-          <h3>Gradova Service Fee</h3>
-          <p>Paid strictly against a written engagement agreement to Gradova’s official company bank account — never to personal mobile wallets.</p>
-        </div>
-        <div class="card card--flat">
-          <div class="bucket-num">02</div>
-          <h3>University &amp; Portal Fees</h3>
-          <p>Paid directly by the student or parent to official university portals, uni-assist, CIMEA, or exam boards using your own receipt.</p>
-        </div>
-        <div class="card card--flat">
-          <div class="bucket-num">03</div>
-          <h3>Embassy &amp; Blocked Funds</h3>
-          <p>Visa fees and blocked account funds (€11,904 Germany / Italy bank proof) remain exclusively in the student’s own name and account.</p>
-        </div>
+        <div class="card card--flat"><div class="bucket-num">01</div><h3>Gradova Service Fee</h3><p>Paid strictly against a written engagement agreement to Gradova’s official company bank account — never personal wallets.</p></div>
+        <div class="card card--flat"><div class="bucket-num">02</div><h3>University &amp; Portal Fees</h3><p>Paid directly by the student or parent to official university portals, uni-assist, CIMEA, or exam boards using your own receipt.</p></div>
+        <div class="card card--flat"><div class="bucket-num">03</div><h3>Embassy &amp; Blocked Funds</h3><p>Visa fees and blocked account funds (€11,904 Germany / Italy bank proof) remain exclusively in the student’s own name.</p></div>
       </div>
 
       <div class="callout callout--emerald mt-6 reveal-fade">
-        <strong>Zero-Forgery Pledge:</strong> Gradova International strictly rejects fake bank statements, altered transcripts, or borrowed certificates. Genuine HEC, IBCC, MOFA, and Apostille documents protect your visa record permanently.
+        <strong>Zero-Forgery Pledge:</strong> Genuine HEC, IBCC, MOFA, and Apostille documents only — protecting your student visa record permanently.
       </div>
     </div>
   </section>
 
-  <!-- Section 8: Advising Leadership & Student Pathways (Midnight Navy Band) -->
-  <section class="section section--navy">
-    <div class="container">
-      <div class="section-header__row reveal-up">
-        <div class="section-header">
-          <span class="eyebrow eyebrow--gold">Accountable Advising</span>
-          <h2>Dedicated Country Desks &amp; Outcome Standards</h2>
-          <p class="section-subtitle">Direct access to dedicated counselors covering Italy, Germany, and Turkey — backed by written milestones and authentic documentation.</p>
-        </div>
-        <div class="flex-row">
-          
-  <div class="slider-controls" aria-label="Scroll cards">
-    <button type="button" class="slider-btn slider-btn--dark" data-slider-prev="outcomes-slider" aria-label="Previous card">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <button type="button" class="slider-btn slider-btn--dark" data-slider-next="outcomes-slider" aria-label="Next card">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
-  </div>
-          <a href="about.html" class="btn btn--outline-light">Meet the Team &rarr;</a>
-        </div>
+  <!-- 9. Credentials & Student Proof (Full-Bleed Campus Photo Scrim + Folder-Tabbed White Card) -->
+  <section class="band-credentials">
+    <div class="band-credentials__bg" aria-hidden="true">
+      <img src="assets/images/editorial-advising.jpg" alt="" width="1200" height="900" loading="lazy">
+    </div>
+    <div class="container credentials-grid">
+      <div class="slide-in-left">
+        <span class="eyebrow eyebrow--gold">Credentials &amp; Proof</span>
+        <h2 style="font-size:clamp(1.9rem,3vw,2.65rem);">Accountable Advising Across Every Corridor</h2>
+        <p class="section-subtitle mt-4">Dedicated country counseling desks for Italy, Germany, and Turkey — built around milestone tracking, written fee clarity, and authentic documentation.</p>
+        <a href="about.html" class="btn btn--gold mt-6">Meet Our Team</a>
       </div>
 
-      <div class="slider-track stagger-grid" id="outcomes-slider">
-        <article class="card card--navy">
-          <div class="placeholder-avatar">Advisor</div>
-          <h3>[Advisor Name]</h3>
-          <p class="text-gold" style="font-size:0.875rem;font-weight:700;margin-bottom:8px;">[Lead Admissions Counselor · Italy &amp; DSU]</p>
-          <p>Specializes in Universitaly pre-enrollment, ECTS credit matching, and ISEE Parificato document sequencing for Pakistani applicants.</p>
-        </article>
-        <article class="card card--navy">
-          <div class="placeholder-avatar">Advisor</div>
-          <h3>[Advisor Name]</h3>
-          <p class="text-gold" style="font-size:0.875rem;font-weight:700;margin-bottom:8px;">[Visa &amp; Scholarship Specialist · Germany &amp; Turkey]</p>
-          <p>Guides uni-assist/VPD applications, €11,904 Blocked Accounts, DAAD readiness, and dual-track Turkey private/YTB admissions.</p>
-        </article>
-        <article class="card card--navy">
-          <span class="badge badge--emerald-dark" style="align-self:flex-start;margin-bottom:14px;">Verified Outcomes</span>
-          <h3>[Student Name]</h3>
-          <p class="text-gold" style="font-size:0.875rem;font-weight:700;margin-bottom:8px;">[Degree] · [University] · [Country]</p>
-          <p>Milestone-documented admission timeline from initial profile audit through official offer letter and embassy approval.</p>
-          <div class="card__footer">
-            <a href="#replace-google-reviews-url" class="btn btn--outline-light btn--sm">Read Google Reviews &rarr;</a>
+      <div class="folder-card slide-in-right" data-folder-tabs>
+        <div class="folder-tabs" role="tablist" aria-label="Gradova credentials tabs">
+          <button type="button" class="folder-tab is-active" role="tab" aria-selected="true" data-tab-target="outcomes">Student Outcomes</button>
+          <button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab-target="advisors">Advisor Standards</button>
+          <button type="button" class="folder-tab" role="tab" aria-selected="false" data-tab-target="reviews">Verified Reviews</button>
+        </div>
+        <div class="folder-body">
+          <div class="folder-panel is-active" data-tab-panel="outcomes" role="tabpanel">
+            <span class="badge badge--emerald mb-4">Milestone-Tracked Pathways</span>
+            <h3>[Student Name] · [Degree] · [University]</h3>
+            <p>Each verified student story follows a transparent admission timeline: Profile Audit &rarr; Shortlist &amp; Portal Submission &rarr; Official Offer Letter &rarr; Embassy Decision. We never fabricate statistics or screenshots.</p>
+            <ul class="check-list mt-4">
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Italy Corridor:</strong> Public universities with DSU &amp; ISEE Parificato filing</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Germany Corridor:</strong> Tuition-free Master’s, uni-assist &amp; €11,904 Blocked Account</span></li>
+              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg><span><strong>Turkey Corridor:</strong> Private 3–5 day waivers &amp; YTB guidance</span></li>
+            </ul>
           </div>
-        </article>
+          <div class="folder-panel" data-tab-panel="advisors" role="tabpanel" hidden>
+            <div class="grid grid-2" style="gap:18px;">
+              <div>
+                <div class="placeholder-avatar">Lead</div>
+                <h4>[Advisor Name]</h4>
+                <p style="font-size:0.875rem;color:var(--color-muted);margin:4px 0 0;">Lead Counselor · Italy &amp; DSU</p>
+              </div>
+              <div>
+                <div class="placeholder-avatar">Visa</div>
+                <h4>[Advisor Name]</h4>
+                <p style="font-size:0.875rem;color:var(--color-muted);margin:4px 0 0;">Specialist · Germany &amp; Turkey</p>
+              </div>
+            </div>
+            <p class="mt-4" style="font-size:0.94rem;">Every file is reviewed by a country-focused advisor inside Pakistan business hours (Mon–Sat, 10:00–19:00 PKT).</p>
+          </div>
+          <div class="folder-panel" data-tab-panel="reviews" role="tabpanel" hidden>
+            <span class="badge badge--gold mb-4">Independent Feedback</span>
+            <h3>Read Verified Student &amp; Parent Reviews</h3>
+            <p>Transparency includes how families experience our guidance before, during, and after submission.</p>
+            <a href="#replace-google-reviews-url" class="btn btn--navy btn--sm mt-4">Open Google Reviews &rarr;</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 9: Resource Library with 16:9 Editorial Covers + Horizontal Mobile Slider -->
+  <!-- 10. 2027 Resource Library (#FFFFFF Pure White — Borderless Editorial Cards) -->
   <section class="section section--white">
     <div class="container">
       <div class="section-header__row reveal-up">
@@ -655,44 +581,39 @@
       </div>
 
       <div class="slider-track stagger-grid" id="guides-slider">
-        <article class="card card--media">
+        <article class="guide-bare">
           <div class="media-frame media-frame--16-9">
-            <img src="assets/images/guide-italy-dsu.jpg" alt="Sunlit Italian university reading room with arched windows and study tables" width="1280" height="720" loading="lazy">
+            <img src="assets/images/guide-italy-dsu.jpg" alt="Sunlit Italian university reading room" width="1280" height="720" loading="lazy">
           </div>
-          <div class="card--media__body">
-            <div class="article-meta"><span class="badge badge--steel">Italy</span><span>Updated Jan 2027 · 6 min read</span></div>
-            <h3>Italy DSU (€7,171.11) &amp; ISEE Parificato Guide</h3>
-            <p>Exact family income document chain, apostille sequence, and how DSU interacts with the €10,179.85 Islamabad bank proof benchmark.</p>
-            <div class="card__footer"><a href="guides.html#italy-dsu" class="card__link">Read guide &rarr;</a></div>
-          </div>
+          <div class="article-meta"><span class="badge badge--steel">Italy</span><span>Jan 2027 · 6 min read</span></div>
+          <h3>Italy DSU (€7,171.11) &amp; ISEE Parificato Guide</h3>
+          <p>Exact family income document chain, apostille sequence, and how DSU interacts with the €10,179.85 Islamabad bank proof benchmark.</p>
+          <a href="guides.html#italy-dsu" class="guide-bare__link">Read guide &rarr;</a>
         </article>
-        <article class="card card--media">
+        <article class="guide-bare">
           <div class="media-frame media-frame--16-9">
-            <img src="assets/images/guide-germany-blocked.jpg" alt="Minimalist oak desk with navy passport sleeve and German university library courtyard" width="1280" height="720" loading="lazy">
+            <img src="assets/images/guide-germany-blocked.jpg" alt="Minimalist desk with passport sleeve and German library" width="1280" height="720" loading="lazy">
           </div>
-          <div class="card--media__body">
-            <div class="article-meta"><span class="badge badge--steel">Germany</span><span>Updated Jan 2027 · 5 min read</span></div>
-            <h3>Germany €11,904 Blocked Account &amp; uni-assist</h3>
-            <p>How €992/month works, Fintiba vs. Expatrio fee transparency, and realistic admission windows for Pakistani BS graduates.</p>
-            <div class="card__footer"><a href="guides.html#germany-blocked" class="card__link">Read guide &rarr;</a></div>
-          </div>
+          <div class="article-meta"><span class="badge badge--steel">Germany</span><span>Jan 2027 · 5 min read</span></div>
+          <h3>Germany €11,904 Blocked Account &amp; uni-assist</h3>
+          <p>How €992/month works, Fintiba vs. Expatrio fee transparency, and realistic admission windows for Pakistani BS graduates.</p>
+          <a href="guides.html#germany-blocked" class="guide-bare__link">Read guide &rarr;</a>
         </article>
-        <article class="card card--media">
+        <article class="guide-bare">
           <div class="media-frame media-frame--16-9">
-            <img src="assets/images/guide-turkey-scholarships.jpg" alt="Modern Istanbul university courtyard with travertine stone and olive trees" width="1280" height="720" loading="lazy">
+            <img src="assets/images/guide-turkey-scholarships.jpg" alt="Modern Istanbul university courtyard" width="1280" height="720" loading="lazy">
           </div>
-          <div class="card--media__body">
-            <div class="article-meta"><span class="badge badge--steel">Turkey</span><span>Updated Jan 2027 · 5 min read</span></div>
-            <h3>Turkey Private ($1.8k–$12k) vs. YTB Funded</h3>
-            <p>Compare rapid 3–5 day conditional offers at English-taught foundation universities against the competitive Türkiye Scholarships track.</p>
-            <div class="card__footer"><a href="guides.html#turkey-ytb" class="card__link">Read guide &rarr;</a></div>
-          </div>
+          <div class="article-meta"><span class="badge badge--steel">Turkey</span><span>Jan 2027 · 5 min read</span></div>
+          <h3>Turkey Private ($1.8k–$12k) vs. YTB Funded</h3>
+          <p>Compare rapid 3–5 day conditional offers at English-taught foundation universities against the competitive Türkiye Scholarships track.</p>
+          <a href="guides.html#turkey-ytb" class="guide-bare__link">Read guide &rarr;</a>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="section section--champagne">
+  <!-- 11. Parent-First FAQ Accordion (#F8FAFC Off-White Porcelain) -->
+  <section class="section section--porcelain">
     <div class="container container--narrow">
       <div class="section-header section-header--center reveal-up">
         <span class="eyebrow eyebrow--center">Parent-First Answers</span>
@@ -704,7 +625,7 @@
   <div class="accordion__item is-open">
     <button type="button" class="accordion__trigger" aria-expanded="true">
       <span>What is the realistic 1-year cost in PKR for Italy, Germany, and Turkey?</span>
-      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div class="accordion__panel">
       <p>For 2027 planning: Germany requires a mandatory €11,904/yr Blocked Account (€992/mo) at tuition-free public universities. Italy’s Islamabad Embassy bank proof benchmark is €10,179.85, though public tuition is low and DSU regional scholarships offer a €7,171.11 cash floor plus meals/housing for eligible students. Turkey private English-taught tuition ranges from $1,800 to $12,000/yr, while Türkiye Scholarships (YTB) is fully funded.</p>
@@ -713,7 +634,7 @@
   <div class="accordion__item">
     <button type="button" class="accordion__trigger" aria-expanded="false">
       <span>When should the bank statement or Blocked Account be ready?</span>
-      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div class="accordion__panel">
       <p>For Italy, maintain genuine, seasoned family bank funds meeting the consular benchmark before your embassy appointment. For Germany, open your Blocked Account (e.g., Fintiba or Expatrio) and transfer €11,904 only after receiving your university admission letter. For Turkey private universities, financial proof is lighter; YTB requires no blocked account.</p>
@@ -722,7 +643,7 @@
   <div class="accordion__item">
     <button type="button" class="accordion__trigger" aria-expanded="false">
       <span>Do I need IELTS, or is an MOI (Medium of Instruction) certificate accepted?</span>
-      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div class="accordion__panel">
       <p>Germany strongly prefers IELTS 6.5 (or equivalent) for most English-taught public Master’s programs. Italy accepts MOI at select public universities, though IELTS 6.0+ improves both admission and visa consistency. Many Turkish private universities accept an internal English placement test or offer a prep year.</p>
@@ -731,7 +652,7 @@
   <div class="accordion__item">
     <button type="button" class="accordion__trigger" aria-expanded="false">
       <span>Are service fees refundable if a student visa is refused?</span>
-      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div class="accordion__panel">
       <p>Written engagement terms specify which Gradova service milestones are earned and any refund terms before payment. Official third-party fees paid directly to universities, uni-assist, CIMEA, or embassies are non-refundable under their own policies. Final visa decisions rest solely with embassies.</p>
@@ -740,7 +661,7 @@
   <div class="accordion__item">
     <button type="button" class="accordion__trigger" aria-expanded="false">
       <span>Can Pakistani students legally work part-time while studying?</span>
-      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div class="accordion__panel">
       <p>Yes, subject to current residence-permit regulations: Italy generally permits up to 20 hours/week during term, Germany permits up to 140 full days (or 280 half days) per year, and Turkey allows eligible Master’s/PhD and regulated student work permits. Part-time income should never replace initial visa proof.</p>
@@ -749,7 +670,7 @@
   <div class="accordion__item">
     <button type="button" class="accordion__trigger" aria-expanded="false">
       <span>Does Gradova arrange fake bank statements or forged certificates?</span>
-      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <svg class="accordion__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
     </button>
     <div class="accordion__panel">
       <p>Never. Gradova International enforces a strict Zero-Forgery Policy. We only work with genuine HEC, IBCC, MOFA, and Apostille-verified academic and financial documents.</p>
@@ -762,21 +683,62 @@
     </div>
   </section>
 
-  <!-- Section 10: Pre-Footer Conversion Banner -->
-  
-  <section class="section section--porcelain">
-    <div class="container">
-      <div class="cta-band reveal-up">
-        <div>
-          <span class="eyebrow eyebrow--gold">Fall 2027 &amp; Spring 2028 Intakes Open</span>
-          <h2>Plan Your 2027 Degree Abroad With Clear Numbers</h2>
-          <p class="section-subtitle">Book a free 30-minute consultation inside Pakistan office hours (Mon–Sat, 10:00–19:00 PKT) or send your profile directly on WhatsApp.</p>
-        </div>
-        <div class="cta-band__actions">
-          <a href="contact.html" class="btn btn--gold btn--lg">Book Free 30-Min PKT Call</a>
-          <a href="https://wa.me/?text=Assalam-o-Alaikum%20Gradova%20International%2C%20I%20would%20like%20to%20book%20a%20free%202027%20study%20abroad%20consultation." target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--lg">Chat on WhatsApp</a>
+  <!-- 12. Closing Gold Lead Capture Band ("Let's Plan Your Degree." — #D49B27) -->
+  <section class="lets-talk-band">
+    <svg class="lets-talk-watermark" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <circle cx="100" cy="100" r="88"/>
+      <ellipse cx="100" cy="100" rx="88" ry="38" transform="rotate(-18 100 100)"/>
+      <ellipse cx="100" cy="100" rx="38" ry="88" transform="rotate(-18 100 100)"/>
+      <line x1="12" y1="100" x2="188" y2="100"/>
+    </svg>
+
+    <div class="container lets-talk-grid">
+      <div class="slide-in-left">
+        <span class="eyebrow eyebrow--navy">Fall 2027 · Spring 2028</span>
+        <h2 class="lets-talk-title">Let’s Plan Your Degree.</h2>
+        <p class="lets-talk-copy">Share your details for honest feedback on Italy, Germany, and Turkey inside Pakistan office hours (Mon–Sat, 10:00–19:00 PKT).</p>
+        <div class="mt-6">
+          <a href="https://wa.me/?text=Assalam-o-Alaikum%20Gradova%20International%2C%20I%20would%20like%20to%20discuss%202027%20admissions." target="_blank" rel="noopener noreferrer" class="btn btn--navy-inverted btn--sm">Chat on WhatsApp &rarr;</a>
         </div>
       </div>
+
+      <form class="underline-form slide-in-right" data-gradova-form="Homepage Let's Talk Form" novalidate>
+        <input type="hidden" name="form_type" value="Homepage Quick Assessment">
+        <div class="hp-field" aria-hidden="true"><label for="lt-hp">Leave empty</label><input type="text" id="lt-hp" name="website_url" tabindex="-1" autocomplete="off"></div>
+        <div class="form-grid form-grid--2">
+          <div class="form-field">
+            <label class="form-label" for="lt-name">Full Name *</label>
+            <input class="form-input" type="text" id="lt-name" name="full_name" placeholder="Your full name" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lt-wa">WhatsApp Number *</label>
+            <input class="form-input" type="tel" id="lt-wa" name="whatsapp" data-validate="phone" placeholder="+92 3XX XXXXXXX" required>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lt-country">Destination *</label>
+            <select class="form-select" id="lt-country" name="preferred_country" required>
+              <option value="Undecided (Compare All 3)">Undecided (Compare All 3)</option>
+              <option value="Italy">Italy (Public + DSU)</option>
+              <option value="Germany">Germany (Public + Blocked)</option>
+              <option value="Turkey">Turkey (Private / YTB)</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+          <div class="form-field">
+            <label class="form-label" for="lt-intake">Target Intake *</label>
+            <select class="form-select" id="lt-intake" name="intake" required>
+              <option value="Fall 2027">Fall 2027</option>
+              <option value="Spring 2028">Spring 2028</option>
+              <option value="Fall 2028">Fall 2028</option>
+            </select>
+            <span class="form-error"></span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--navy-inverted btn--lg mt-6">Request Free Assessment</button>
+        <div class="form-status" data-form-status style="display:none;" aria-live="polite"></div>
+      </form>
     </div>
   </section>
 
@@ -843,20 +805,22 @@
           <a href="contact.html" class="btn btn--gold btn--sm">Book Consultation</a>
         </div>
       </div>
+      </div>
 
-      <div class="footer-bottom">
-        <p class="footer-disclaimer"><strong>Independent Advisory Notice:</strong> Gradova International provides independent admission, scholarship, and visa documentation guidance. Final admission, scholarship, and visa decisions rest solely with universities, regional bodies, and embassies. We operate a strict Zero-Forgery Policy — genuine HEC, IBCC, MOFA, and Apostille documents only.</p>
-        <div class="footer-legal-row">
-          <span>&copy; 2027 Gradova International. All rights reserved.</span>
-          <div class="footer-legal-links">
-            <a href="privacy.html">Privacy Policy</a>
-            <a href="terms.html">Terms &amp; Anti-Forgery Policy</a>
-            <a href="contact.html">Contact</a>
+      <div class="footer-legal-strip">
+        <div class="container" style="display:flex;flex-direction:column;gap:14px;">
+          <p class="footer-disclaimer"><strong>Independent Advisory Notice:</strong> Gradova International provides independent admission, scholarship, and visa documentation guidance. Final admission, scholarship, and visa decisions rest solely with universities, regional bodies, and embassies. We operate a strict Zero-Forgery Policy — genuine HEC, IBCC, MOFA, and Apostille documents only.</p>
+          <div class="footer-legal-row">
+            <span>&copy; 2027 Gradova International. All rights reserved.</span>
+            <div class="footer-legal-links">
+              <a href="privacy.html">Privacy Policy</a>
+              <a href="terms.html">Terms &amp; Anti-Forgery Policy</a>
+              <a href="contact.html">Contact</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </footer>
+    </footer>
 
   <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/?text=Assalam-o-Alaikum%20Gradova%20International%2C%20I%20would%20like%20to%20discuss%202027%20admissions%20for%20Italy%2C%20Germany%2C%20or%20Turkey." target="_blank" rel="noopener noreferrer" class="wa-fab" aria-label="Chat on WhatsApp">

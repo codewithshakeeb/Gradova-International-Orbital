@@ -7,6 +7,8 @@
   /* Core Palette */
   --color-navy: #062849;
   --color-navy-deep: #041d36;
+  --color-navy-legal: #041B32;
+  --color-navy-lifted: #0A355F;
   --color-navy-soft: #0c3966;
   --color-gold: #D49B27;
   --color-gold-light: #E8B94A;
@@ -32,7 +34,7 @@
   --color-on-dark-line: rgba(255, 255, 255, 0.14);
 
   /* Typography */
-  --font-heading: 'League Spartan', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'League Spartan', 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Fluid Type Scale */
